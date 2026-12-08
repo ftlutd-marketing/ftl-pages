@@ -140,7 +140,7 @@ const fm=(id,t)=>[{t:t+' (editor)',u:`https://app.hubspot.com/forms/${HS}/editor
 const em=(id,t)=>({t,u:`https://app.hubspot.com/email/${HS}/edit/${id}/content`,m:String(id)});
 const fn=(id,t)=>({t:'GHL funnel: '+t,u:`https://app.gohighlevel.com/v2/location/${LOC}/funnels-websites/funnels/${id}/steps`,m:'builder'});
 const ad=(act,id,t)=>({t,u:`https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${act}&selected_campaign_ids=${id}`,m:'act '+act});
-const code=c=>({t:'Hosted page code (GitHub)',u:'https://github.com/piotrsawosz-cpu/ftl-pages/tree/main/'+c,m:'ftl-pages'});
+const code=c=>({t:'Hosted page code (GitHub)',u:'https://github.com/ftlutd-marketing/ftl-pages/tree/main/'+c,m:'ftl-pages'});
 const hook=(id)=>({t:'GHL inbound webhook',u:'https://services.leadconnectorhq.com/hooks/'+LOC+'/webhook-trigger/'+id,m:'POST only'});
 const sup=ls(2210,'SUPPRESS | Master (always exclude)',22058);
 const FLAGSH='1sFifbulAEVQ8ZDGLPeUogFJMeRV9X_Msg6pf7Vd2haw',SOCSH='10aFb8F2cjvSrF-9gz6M2UZoq-46k3DanYJuGoxBeiLY';
@@ -148,7 +148,7 @@ const sh=(id,gid,t,file)=>[{t,u:`https://docs.google.com/spreadsheets/d/${id}/ed
 const NOSHEET=[{x:'No leads tab yet.'}];
 const lnk=(t,u,m,s)=>({t,u,m,s});
 
-const SPORTS=[['flag','Flag Football'],['soccer','Youth Soccer'],['vb','Volleyball'],['pro','Pro Soccer']];
+const SPORTS=[['flag','Flag Football'],['soccer','Youth Soccer'],['vb','Volleyball'],['hoops','Basketball'],['pro','Pro Soccer']];
 const C=[
 {sp:'flag',name:'Margate Free Clinic',type:'Clinic',st:'live',when:'Sat Dec 5, 2026 · 3:30–5:30 PM',
  issues:[],
@@ -192,11 +192,18 @@ const C=[
  ['Emails (HubSpot)',[em(229276683165,'C1 Confirmation (Zorts steps)'),em(229404408720,'H1 Warm-up: enter a team by Dec 10 (Dec 7/9)')]],
  ['Code',[code('flag-holiday-cup-2026-12')]]
  ]},
-{sp:'flag',name:'Free Clinic Dec 29',type:'Clinic',st:'setup',when:'Tue Dec 29, 2026',
- note:'Only the PlayMetrics links exist so far. No pages, form or workflow yet.',issues:[],
+{sp:'flag',name:'Free Clinic Dec 29',type:'Clinic',st:'setup',when:'Tue Dec 29, 2026 · 4–6 PM · Goodwin Field, NSU Davie',
+ note:'Dec 8: form, GHL relay (draft), leads tab, segments, short links and page code built. Pages not in GHL yet; lead flow waiting on copy approval.',issues:['GHL relay is a draft: map the sample request on the trigger, then publish.','Pages not pushed to GitHub yet (no GitHub access from Claude), so the GHL pages are not built.','No website or SMS PlayMetrics attribution link yet (those pages use the organic link for now).'],
  g:[
- ['PlayMetrics links',[pm('flag',132237,1674,'Meta'),pm('flag',132237,1675,'Email'),pm('flag',132237,1676,'Organic'),pm('flag',132237,1677,'Flyer QR'),{x:'No website link yet.'}]],
- ['Google Sheets leads tab',NOSHEET]
+ ['Funnel pages (go.ftlflag.com)',[pg(FLAG,'flag-free-clinic-2026-12-os','Instagram organic','todo'),pg(FLAG,'flag-free-clinic-2026-12-ma','Meta Ads','todo'),pg(FLAG,'flag-free-clinic-2026-12-em','Email','todo'),pg(FLAG,'flag-free-clinic-2026-12-fl','Flyer QR','todo'),pg(FLAG,'flag-free-clinic-2026-12-web','Website','todo'),pg(FLAG,'flag-free-clinic-2026-12-sms','SMS','todo'),pg(FLAG,'flag-free-clinic-2026-12-thank-you','Thank-you','todo')]],
+ ['Short links & redirects',[pg(FLAG,'free-clinic-dec26','Social / bio → -os','redir'),pg(FLAG,'free-clinic-dec26-sms','SMS → -sms','redir')]],
+ ['PlayMetrics links',[pm('flag',132237,1674,'Meta'),pm('flag',132237,1675,'Email'),pm('flag',132237,1676,'Organic'),pm('flag',132237,1677,'Flyer QR'),{x:'No website or SMS link yet.'}]],
+ ['HubSpot form',fm('de3b571f-3402-409e-b3cf-a7b92bfddb65','Flag - Clinic - Free Clinic - Dec 2026 - Interest Form')],
+ ['HubSpot segments',[ls(3028,'Free Clinic - Leads',0),ls(3029,'Free Clinic - Registered'),ls(3030,'Free Clinic - Promo Audience'),sup]],
+ ['HubSpot workflows',[wf(1946530129,'Form submission → internal lead email',1)]],
+ ['GHL workflows',[gwf('ffd0049c-4c68-431b-82ba-0d3d78c6a692','Flag - Clinic - Free Clinic - Dec 2026 - Interest Form','draft')]],
+ ['Google Sheets leads tab',sh(FLAGSH,1070095035,'Clinic - Free Clinic - Dec 2026','Lead Flag Football')],
+ ['Code',[code('flag-free-clinic-2026-12')]]
  ]},
 {sp:'flag',name:'Youth Co-Ed Rec · Spring 2027',type:'Rec season',st:'live',when:'Feb 8 – Apr 15, 2027 · NSU Davie',
  issues:['The Meta ad URL <b>/flag-registration-spring-2027-ma</b> now redirects to <b>-ma-2</b>, not -ma-1 as the QA doc says. Check which page the ads should land on.','Dec 3: all channel pages run the new Show message flow (Hidden Form shows a message, the code redirects to step1); live check passed on -ma-2, -io, -web, -fl. In GHL, set each step&#39;s Hidden Form element action to none (it still says redirect to step1).','QA test step /flag-registration-spring-2027-fl-2-502002 is temporary: delete it and its test contacts when done.','HubSpot workflow 1921648227 "Assignment and Segments" from the QA doc no longer shows in HubSpot.'],
@@ -240,8 +247,9 @@ const C=[
  ['PlayMetrics links',[pm('jr',134499,1648,'Meta'),pm('jr',134499,1649,'Email'),pm('jr',134499,1645,'Organic'),pm('jr',134499,1646,'Website'),pm('jr',134499,1647,'Flyer QR')]],
  ['Short links & redirects',[{x:'None.'}]],
  ['HubSpot form',fm('94b28943-64a4-4c9d-a9d3-2194b084418b','Soccer - Juniors Rec winter 2026-27')],
- ['Workflows',[wf(1937484912,'Sign-up → lead email, confirmation + text, call task, R1–R4',1),wf(1942478149,'Warm-up drip (Soccer Youth): S1 Dec 7/9/11 to Soccer Youth - Engaged, skips leads + registrants',0),gwf('407dbc43-27f1-406e-b007-103be147a8d5','SOCCER REC - Season - Winter Registration'),hook('olYBWSQPSAYwclEIigj9')]],
- ['HubSpot segments',[ls(2877,'Soccer Youth - Season - Recreational Soccer Academy - Winter 2026-27 - Leads'),ls(225,'Juniors Rec - Signups',405),ls(1070,'Juniors Rec - Interested, Not Joined',419),ls(1794,'SEND | Soccer Academy',539),sup]],
+ ['Workflows',[wf(1937484912,'Sign-up → lead email, confirmation + text, call task, R1–R4',1),wf(1942478149,'Warm-up drip (Soccer Youth): S1 Dec 7/9/11 (replaced by the promo batch emails below, don’t turn on as is), S2/S3 5v5',0),gwf('407dbc43-27f1-406e-b007-103be147a8d5','SOCCER REC - Season - Winter Registration'),hook('olYBWSQPSAYwclEIigj9')]],
+ ['Promo emails (engaged only, 60 days)',[em(229746372696,'Promo 1 · Batch 1 · Mon Dec 7, 5 PM → list 2987'),em(229749682697,'Promo 1 · Batch 2 · Tue Dec 8, 10 AM → list 2988'),em(229746520712,'Last call · Thu Dec 10, 5 PM → 2987 + 2988')]],
+ ['HubSpot segments',[ls(2877,'Soccer Youth - Season - Recreational Soccer Academy - Winter 2026-27 - Leads'),ls(2987,'… Winter 2026-27 - Promo - Batch 1',350),ls(2988,'… Winter 2026-27 - Promo - Batch 2',393),ls(225,'Juniors Rec - Signups',405),ls(1070,'Juniors Rec - Interested, Not Joined',419),ls(1794,'SEND | Soccer Academy',539),sup]],
  ['Google Sheets leads tab',sh(SOCSH,0,'Winter Rec Registration','Lead Soccer')],
  ['Meta ads & code',[ad('1739274370631444','52589803804412','Soccer Youth Winter · Leads (FTL Soccer Academy)'),ad('888785700492703','120252310182130444','Earlier copy (FTL UTD Youth)'),code('juniors-rec-winter-2027')]]
  ]},
@@ -289,20 +297,37 @@ const C=[
  ['HubSpot segments',[ls(2381,'Thanksgiving Camp 2026 | Current + Engaged',3483)]]
  ]},
 {sp:'pro',name:'Street Team · Event Sign-Up',type:'Evergreen',st:'evergreen',when:'Always on · reusable at every event',
- note:'Welcome email is TEST copy and the workflow is off. Replace the copy, publish the email, then turn the workflow on.',issues:[],
+ note:'Welcome + survey follow-ups built Dec 4 (workflow OFF, emails unpublished drafts). To go live: test-send, publish the 4 emails, turn the workflow on and tick enroll existing (82 past sign-ups said Yes to email).',
+ issues:['New event? Add its code → name branch (property street_team_event_name). Unmapped codes (e.g. match-day) read "one of our events".','2B Youth has December dates (soccer winter closes Dec 11, camps end Dec 30, flag early bird Jan 8): refresh in mid-December.'],
  g:[
  ['HubSpot form',fm('9f54966e-56fe-410c-999b-5d0ba5bb2472','Street Team | Event Sign-Up (reusable)')],
- ['Workflows',[wf(1940680250,'Form submission → welcome email',0)]],
+ ['Workflows',[wf(1940680250,'Street Team - Event Sign-Up - Welcome + Follow-ups (groups alert to Franco + Zach, then Yes-to-email only: welcome → youth → pro → groups, 3 days apart)',0)]],
  ['HubSpot segments',[sup]],
- ['Emails (HubSpot)',[em(229161924756,'Welcome email (TEST copy)')]]
+ ['Emails (HubSpot)',[em(229161924756,'1 Welcome (Founding Member)'),em(229507673976,'2B Youth programs (sections by Programs field)'),em(229505934892,'2A Pro teams'),em(229507673979,'2C Groups & FTL Cares')]]
+ ]},
+{sp:'pro',name:'FTL UTD Hat · Interest Form',type:'Merch',st:'setup',when:'Built Dec 8, 2026 · share link for social',
+ note:'Public HubSpot form (name, email, phone). Each sign-up becomes a Lead "Hat Interest – Ticket Opportunity" in Leads → Ticket Opportunity (New Lead), owned by Franco Gallo, and Franco + Piotr get an email to call. No emails to the fan.',
+ issues:['Workflow is OFF: turn it on in HubSpot (the API token has no leads-write scope, so Claude cannot switch on flows that create Leads).','Lead group "Hat Interest" option not added (needs leads-write): leads are marked by name only.'],
+ g:[
+ ['Form share link (social)',[lnk('Share link: FTL UTD Hat interest','https://share.hsforms.com/1UmNr0UqESk2m6AbvvYLj5wqx0vp','hsforms')]],
+ ['HubSpot form',fm('52636bd1-4a84-4a4d-a6e8-06efbd82e3e7','Pro - Merch - FTL UTD Hat - Dec 2026 - Interest Form')],
+ ['Workflows',[wf(1946539605,'Pro - Merch - FTL UTD Hat - Dec 2026 - Lead Flow (create Ticket Opportunity lead for Franco + call email)',0)]]
  ]},
 {sp:'vb',name:'Volleyball always-on',type:'Evergreen',st:'evergreen',when:'Always on',
  g:[
  ['Workflows',[gwf('d6ca3a7f-3b02-48bb-8c4b-00923116f91e','Volleyball - IG DM - Close Out Camp - 2026'),gwf('4ffcbeee-ae03-4002-af7f-9a5737c4e5cd','Volleyball - IG DM - Beach Interest - BEACH'),gwf('4f0d1d15-eea6-4e95-bb7f-fb39ca17bed9','Volleyball - IG DM - Grass Tournament - GRASS'),gwf('026f9382-b7ea-4ddb-9abd-8534c8f55005','Volleyball - IG DM - Private Evaluations - EVAL'),gwf('ea47c62d-6052-4afb-a072-e9031ddfbc9b','Volleyball - IG DM - Black Friday Hoodie - BF','draft'),wf(1925675835,'Beach Volleyball interest form',1)]],
  ['HubSpot segments',[ls(1796,'SEND | Volleyball',544),ls(2365,'Volleyball | Active',1176),ls(1767,'Beach Volleyball Interest',35)]]
+ ]},
+{sp:'hoops',name:'ftlhoops.com website forms',type:'Evergreen',st:'setup',when:'Built Dec 7, 2026 · waiting on Laura to put the links on the site',
+ note:'3 HubSpot forms for ftlhoops.com: player and team registration on Seasonal Leagues (instead of Praxis), and one Contact Us form for every other button. Home page keeps its current buttons. Each form fills its own Leads list (folder Basketball - Website Forms) and runs its own workflow: internal lead email to Piotr, and Basketball added to programs, so the contact lands in Basketball - All. No parent-facing emails yet. Waitlist, club consult and Prep Series forms were removed Dec 7.',
+ issues:['Quote request to Laura + Tommy (Tommy: keep Directors / Athletes pages?) is an Outlook draft, not sent yet.','Move the 3 forms into the Basketball forms folder and the 3 workflows into the Basketball workflows folder (API cannot).'],
+ g:[
+ ['Form share links (for the website buttons)',[lnk('Share link: Seasonal League “Player Register”','https://share.hsforms.com/144MVCJrCTeOyvHatm1ot0wqx0vp','hsforms'),lnk('Share link: Seasonal League “Team Registration”','https://share.hsforms.com/1M7abx2XNSKmLQ8w4-v9rFAqx0vp','hsforms'),lnk('Share link: Contact Us (Academy Register Now, Club Consult, Prep Series)','https://share.hsforms.com/1ObfNdAbVSQWB7yyUUtGi8Aqx0vp','hsforms')]],
+ ['HubSpot forms',[...fm('e3831508-9ac2-4de3-b2bc-76ad9b5a2dd3','Basketball - Season - Seasonal League - Interest Form'),...fm('33b69bc7-65cd-48a9-8b43-cc38faff6b14','Basketball - Season - Seasonal League - Team Interest Form'),...fm('39b7cd74-06d5-4905-81ef-2c9452d1a2f0','Basketball - Contact Us Form')]],
+ ['Workflows',[wf(1945832722,'Basketball - Season - Seasonal League - Lead Notification (lead email to Piotr + programs += Basketball)',1),wf(1945832736,'Basketball - Season - Seasonal League - Teams - Lead Notification (lead email to Piotr + programs += Basketball)',1),wf(1945858639,'Basketball - Contact Us - Lead Notification (lead email to Piotr + programs += Basketball)',1)]],
+ ['HubSpot segments',[ls(2996,'Basketball - Season - Seasonal League - Leads',0),ls(3011,'Basketball - Season - Seasonal League - Teams - Leads',0),ls(2991,'Basketball - Contact Us - Leads',0),ls(2594,'Basketball - All'),sup]]
  ]}
 ];
-
 const INFO={
 'Margate Free Clinic':{a:'Free afternoon flag football clinic: position-specific skill stations, then a scrimmage for every age group, coached by NFL alumni and pro flag players.',r:[['Date','Sat, Dec 5, 2026'],['Time','3:30–5:30 PM · arrive early for check-in'],['Location','Margate Sports Complex, 1695 Banks Rd, Margate, FL 33063'],['Ages','Boys and girls 5–18, split into age groups'],['Price','Free · waiver signed in PlayMetrics'],['Coaches','Chris Chambers (former Miami Dolphins WR) and Donnell Bennett (former Kansas City Chiefs, FTL Flag GM)'],['Bring','Cleats and a water bottle. All other gear provided']]},
 'Flag Winter Camp':{a:'Three-day winter break flag football camp: position-specific skill stations and activities, then a scrimmage for every age group, every day.',r:[['Dates','Mon–Wed, Dec 28–30, 2026 · registration closes Dec 29'],['Time','Full day 9:00 AM–5:00 PM · half day 9:00 AM–1:00 PM'],['Location','AutoNation Field, 7601 SW 39th St, Davie, FL 33328'],['Ages','Boys and girls 5–18, split into age groups'],['Price','Full day $75/day or $199 for all 3 days · Half day $55/day or $149 for all 3 days'],['Coaches','FTL Flag staff, NFL alumni and pro flag players']]},
@@ -323,7 +348,7 @@ const PML=[[2386,40,'Beach Volleyball - 2026 FTLUTD Beach Season[BCH-T]'],[2388,
 [2404,0,'Soccer - 1 DAY - SOCCER TRAINING CAMP Apr 28 2027[REC-S]'],[2408,0,'Soccer - 1 DAY - SOCCER TRAINING CAMP Feb 15 2027[REC-S]'],[2409,0,'Soccer - 1 DAY - SOCCER TRAINING CAMP Jan 18 2027[REC-S]'],[2410,0,'Soccer - 1 DAY - SOCCER TRAINING CAMP Jan 4 2027[REC-S]'],[2411,0,'Soccer - 1 DAY - SOCCER TRAINING CAMP Mar 19 2027[REC-S]'],[2412,0,'Soccer - 1 DAY - SOCCER TRAINING CAMP Mar 29 2027[REC-S]'],[2399,0,'Soccer - 1 DAY - SOCCER TRAINING CAMP Nov 11 2026[REC-S]'],[2389,87,'Soccer - 1 DAY - SOCCER TRAINING CAMP[REC-S]'],[2413,0,'Soccer - 1-DAY - SOCCER TRAINING CAMP Mar 10 2027[REC-S]'],[2414,0,'Soccer - 5v5 Winter Invitational Tournament Dec 19 2026[REC-S]'],[2417,0,'Soccer - Elite Winter Training Camp[REC-S]'],[2392,0,'Soccer - Futsal 2026[REC-S]'],[2395,56,'Soccer - JUNIORS - Soccer Academy - FALL[REC-S]'],[2406,0,'Soccer - JUNIORS - Soccer Academy - SPRING 2027[REC-S]'],[2407,0,'Soccer - JUNIORS - Soccer Academy - SUMMER 2027[REC-S]'],[2405,3,'Soccer - JUNIORS - Soccer Academy - WINTER[REC-S]'],[2387,30,'Soccer - JUNIORS - Soccer Academy[REC-S]'],[2403,16,'Soccer - SOCCER THANKSGIVING CAMP 2026[REC-S]'],[2427,3,'Soccer - SOCCER WINTER CAMP 2026[REC-S]'],[2415,0,'Soccer - Winter Finishing Camp[REC-S]'],[2416,1,'Soccer - Winter Goalkeeping Camp[REC-S]'],
 [2391,2,'Volleyball - Atomic Strength & Conditioning[VOL-T]'],[2393,16,'Volleyball - BOYS FTLUTD Volleyball Clinics[VOL-T]'],[2396,0,'Volleyball - FTLUTD 1st, 2nd Contact - Defense Clinics 2026/27[VOL-S]'],[2390,65,'Volleyball - FTLUTD Coach Clinics FTL June 2026[VOL-S]'],[2394,110,'Volleyball - Make-Up Tryouts[VOL-O]']];
 const REG={'Margate Free Clinic':[2400,2401],'Flag Winter Camp':[2482],'Free Clinic Dec 29':[2402],'Youth Co-Ed Rec · Spring 2027':[2397],'Juniors Rec Academy · Winter 2026–27':[2405],'5v5 Winter Invitational':[2414],'Elite Winter Training Camp':[2417],'Thanksgiving Camp 2026':[2403],'Winter camps + other GHL':[2427,2416,2415]};
-const spOf=n=>/^Flag/.test(n)?'flag':/^Soccer/.test(n)?'soccer':'vb';
+const spOf=n=>/^Flag/.test(n)?'flag':/^Soccer/.test(n)?'soccer':/^(Basketball|Hoops)/.test(n)?'hoops':'vb';
 const pmLink=r=>ls(r[0],'playmetrics - '+r[2],r[1]);
 C.forEach(c=>{const ids=REG[c.name];if(ids)c.g.push(['Registered (PlayMetrics lists)',ids.map(id=>pmLink(PML.find(r=>r[0]===id)))])});
 SPORTS.slice().reverse().forEach(([k])=>{const rows=PML.filter(r=>spOf(r[2])===k);if(!rows.length)return;const tot=rows.reduce((t,r)=>t+r[1],0);
@@ -342,7 +367,7 @@ document.getElementById('types').innerHTML=TYPES.map(t=>`<button class="tf" data
 const linkHtml=l=>l.x?`<div class="l"><span class="x">${esc(l.x)}</span></div>`:
  `<div class="l"><i class="d ${l.s||''}"></i><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a><span class="m">${esc(l.m||'')}</span></div>`;
 const OPEN=new Set();
-const SPC={flag:'#00b386',soccer:'#2f6fed',vb:'#f07b00',pro:'#001434'};
+const SPC={flag:'#00b386',soccer:'#2f6fed',vb:'#f07b00',hoops:'#c8102e',pro:'#001434'};
 const CATS=[{k:'Pages',c:'#2f6fed',re:/page|redirect|short/i},{k:'Registration',c:'#00a37a',re:/playmetrics links|^registration|organizer/i},{k:'Registered',c:'#00838f',re:/^registered/i},{k:'HubSpot',c:'#f05a28',re:/hubspot|segment|email/i},{k:'Automations',c:'#7c4dff',re:/workflow/i},{k:'Leads sheet',c:'#188038',re:/sheet/i},{k:'Ads & code',c:'#d81b60',re:/./}];
 const campHtml=c=>{const ni=(c.issues||[]).length;
  const buckets=CATS.map(cat=>({...cat,gs:[]}));

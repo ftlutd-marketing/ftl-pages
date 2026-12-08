@@ -12,7 +12,7 @@
   "EVENT": "Founders Club Event 1 - Owners & Investors - 2027-01-08",
   "SPORT": "Soccer Pro",
   "HIDDEN_FORM_ID": "PJmAA0xMeMJynawvlT07",
-  "NEXT_URL": "/founders-event-1-thank-you",
+  "NEXT_URL": "/founders-event-meet-greet-investors-thank-you",
   "WEBHOOK_URL": "",
   "FOUNDING_WEBHOOK_URL": "",
   "HS_FORM_URL": "https://api.hsforms.com/submissions/v3/integration/submit/45210805/8a4655b7-6969-4f88-8c93-d9f4fef02c98",

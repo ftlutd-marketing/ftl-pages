@@ -140,7 +140,7 @@ const fm=(id,t)=>[{t:t+' (editor)',u:`https://app.hubspot.com/forms/${HS}/editor
 const em=(id,t)=>({t,u:`https://app.hubspot.com/email/${HS}/edit/${id}/content`,m:String(id)});
 const fn=(id,t)=>({t:'GHL funnel: '+t,u:`https://app.gohighlevel.com/v2/location/${LOC}/funnels-websites/funnels/${id}/steps`,m:'builder'});
 const ad=(act,id,t)=>({t,u:`https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${act}&selected_campaign_ids=${id}`,m:'act '+act});
-const code=c=>({t:'Hosted page code (GitHub)',u:'https://github.com/ftlutd-marketing/ftl-pages/tree/main/'+c,m:'ftl-pages'});
+const code=(c,r='ftl-pages')=>({t:'Hosted page code (GitHub)',u:'https://github.com/ftlutd-marketing/'+r+'/tree/main/'+c,m:r});
 const hook=(id)=>({t:'GHL inbound webhook',u:'https://services.leadconnectorhq.com/hooks/'+LOC+'/webhook-trigger/'+id,m:'POST only'});
 const sup=ls(2210,'SUPPRESS | Master (always exclude)',22058);
 const FLAGSH='1sFifbulAEVQ8ZDGLPeUogFJMeRV9X_Msg6pf7Vd2haw',SOCSH='10aFb8F2cjvSrF-9gz6M2UZoq-46k3DanYJuGoxBeiLY';
@@ -203,7 +203,7 @@ const C=[
  ['HubSpot workflows',[wf(1946530129,'Form submission → internal lead email',1)]],
  ['GHL workflows',[gwf('ffd0049c-4c68-431b-82ba-0d3d78c6a692','Flag - Clinic - Free Clinic - Dec 2026 - Interest Form','draft')]],
  ['Google Sheets leads tab',sh(FLAGSH,1070095035,'Clinic - Free Clinic - Dec 2026','Lead Flag Football')],
- ['Code',[code('flag-free-clinic-2026-12')]]
+ ['Code',[code('flag-free-clinic-2026-12','ftl-flag')]]
  ]},
 {sp:'flag',name:'Youth Co-Ed Rec · Spring 2027',type:'Rec season',st:'live',when:'Feb 8 – Apr 15, 2027 · NSU Davie',
  issues:['The Meta ad URL <b>/flag-registration-spring-2027-ma</b> now redirects to <b>-ma-2</b>, not -ma-1 as the QA doc says. Check which page the ads should land on.','Dec 3: all channel pages run the new Show message flow (Hidden Form shows a message, the code redirects to step1); live check passed on -ma-2, -io, -web, -fl. In GHL, set each step&#39;s Hidden Form element action to none (it still says redirect to step1).','QA test step /flag-registration-spring-2027-fl-2-502002 is temporary: delete it and its test contacts when done.','HubSpot workflow 1921648227 "Assignment and Segments" from the QA doc no longer shows in HubSpot.'],

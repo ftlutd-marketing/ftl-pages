@@ -313,6 +313,15 @@ const C=[
  ['HubSpot form',fm('52636bd1-4a84-4a4d-a6e8-06efbd82e3e7','Pro - Merch - FTL UTD Hat - Dec 2026 - Interest Form')],
  ['Workflows',[wf(1946539605,'Pro - Merch - FTL UTD Hat - Dec 2026 - Lead Flow (create Ticket Opportunity lead for Franco + call email)',0)]]
  ]},
+{sp:'pro',name:'Founders Club Event 1 · Owners & Investors · Jan 8, 2027',type:'Event',st:'setup',when:'Built Dec 8, 2026 · steps to add in GHL',
+ note:'RSVP page → thank-you page with a founding-member interest form. Both forms submit straight to HubSpot; each workflow emails Piotr + Franco and creates a deal in Season Tickets & Groups (Not Contacted) owned by Franco.',
+ issues:['GHL funnel has no steps yet: add the 2 steps with the loaders (paths below), RSVP step needs the Hidden Form (Show message).','No GHL relay workflow (highlevel MCP not signed in this session): no leads-sheet row, GHL tags or Meta CAPI Lead.','Placeholder photos + investor names still to confirm. Funnel name says 2026, should be 2027.'],
+ g:[
+ ['Funnel pages (go.ftlutd.com)',[pg(UTD,'founders-event-1','📩 RSVP (not in GHL yet)','bad'),pg(UTD,'founders-event-1-thank-you','✅ Thank you (not in GHL yet)','bad'),fn('VvK8GnvwcVARbK7CqyuY','Founders Club Event - Meet & Greet Investors')]],
+ ['Page code',[code('founders-club-events-2027')]],
+ ['HubSpot forms',[...fm('8a4655b7-6969-4f88-8c93-d9f4fef02c98','Soccer Pro - Event - Founders Club Event 1 - Jan 2027 - Interest Form'),...fm('747f43cd-da36-4923-a2a5-65a6c99ecea1','Soccer Pro - Event - Founders Club Event 1 - Jan 2027 - Founding Member Interest')]],
+ ['Workflows',[wf(1946594387,'Soccer Pro - Event - Founders Club Event 1 - Jan 2027 - Interest Form - Lead Flow (deal for Franco)',1),wf(1946570549,'Soccer Pro - Event - Founders Club Event 1 - Jan 2027 - Founding Member Interest - Lead Flow (deal for Franco)',1)]]
+ ]},
 {sp:'vb',name:'Volleyball always-on',type:'Evergreen',st:'evergreen',when:'Always on',
  g:[
  ['Workflows',[gwf('d6ca3a7f-3b02-48bb-8c4b-00923116f91e','Volleyball - IG DM - Close Out Camp - 2026'),gwf('4ffcbeee-ae03-4002-af7f-9a5737c4e5cd','Volleyball - IG DM - Beach Interest - BEACH'),gwf('4f0d1d15-eea6-4e95-bb7f-fb39ca17bed9','Volleyball - IG DM - Grass Tournament - GRASS'),gwf('026f9382-b7ea-4ddb-9abd-8534c8f55005','Volleyball - IG DM - Private Evaluations - EVAL'),gwf('ea47c62d-6052-4afb-a072-e9031ddfbc9b','Volleyball - IG DM - Black Friday Hoodie - BF','draft'),wf(1925675835,'Beach Volleyball interest form',1)]],
@@ -354,7 +363,7 @@ C.forEach(c=>{const ids=REG[c.name];if(ids)c.g.push(['Registered (PlayMetrics li
 SPORTS.slice().reverse().forEach(([k])=>{const rows=PML.filter(r=>spOf(r[2])===k);if(!rows.length)return;const tot=rows.reduce((t,r)=>t+r[1],0);
  C.unshift({sp:k,name:'All registered lists (PlayMetrics)',type:'Evergreen',st:'evergreen',when:rows.length+' lists · '+tot.toLocaleString()+' people',note:'Every HubSpot list synced from PlayMetrics for this sport, biggest first. Lists with 0 people have no registrations yet.',g:[['Registered (PlayMetrics lists)',rows.slice().sort((a,b)=>b[1]-a[1]).map(pmLink)]]})});
 
-const TYPES=['All','Clinic','Camp','Rec season','Tournament','Evergreen'];
+const TYPES=['All','Clinic','Camp','Rec season','Tournament','Event','Evergreen'];
 const STL={live:'Live',setup:'In setup',ended:'Ended',paused:'Paused',evergreen:'Always on'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let type='All',q='';

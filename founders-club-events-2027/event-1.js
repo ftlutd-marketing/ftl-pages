@@ -15,6 +15,8 @@
   "NEXT_URL": "/founders-event-1-thank-you",
   "WEBHOOK_URL": "",
   "FOUNDING_WEBHOOK_URL": "",
+  "HS_FORM_URL": "https://api.hsforms.com/submissions/v3/integration/submit/45210805/8a4655b7-6969-4f88-8c93-d9f4fef02c98",
+  "HS_FOUNDING_FORM_URL": "https://api.hsforms.com/submissions/v3/integration/submit/45210805/747f43cd-da36-4923-a2a5-65a6c99ecea1",
   "REDIRECT_TIMEOUT_MS": 8000
 };
   if (!document.getElementById('ffl')) return;
@@ -47,13 +49,24 @@
     return p;
   }
   function post(url, payload) {
-    if (!/^https?:\/\//.test(url)) { console.warn('[FTL page] webhook not set. Payload:', payload); window.__fflPayload = payload; return Promise.resolve(); }
+    if (!/^https?:\/\//.test(url)) { window.__fflPayload = payload; return Promise.resolve(); }
     var hook = fetch(url, { method: 'POST', keepalive: true, mode: 'cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .catch(function () {
         return fetch(url, { method: 'POST', keepalive: true, mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams(payload).toString() }).catch(function () {});
       });
     return Promise.race([hook, new Promise(function (r) { setTimeout(r, 2500); })]);
+  }
+  function hubspot(url, p, pageName) {
+    if (!/^https?:\/\//.test(url || '')) return Promise.resolve();
+    var map = { firstname: p.first_name, lastname: p.last_name, email: p.email, phone: p.phone,
+      utm_source: p.utm_source, utm_medium: p.utm_medium, utm_campaign: p.utm_campaign, utm_content: p.utm_content };
+    var fields = Object.keys(map).filter(function (k) { return map[k]; }).map(function (k) { return { objectTypeId: '0-1', name: k, value: map[k] }; });
+    var ctx = { pageUri: p.page_url, pageName: pageName + (p.utm_source ? ' (' + p.utm_source + ')' : '') };
+    if (p.hutk) ctx.hutk = p.hutk;
+    var req = fetch(url, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fields: fields, context: ctx }) }).catch(function () {});
+    return Promise.race([req, new Promise(function (r) { setTimeout(r, 2500); })]);
   }
 
   /* ---- shared Hidden Form (funnel stats count its forms/submit as the opt-in) ---- */
@@ -114,7 +127,7 @@
     payload.form = 'event_rsvp';
     var lead = JSON.stringify({ fn: v('fn'), ln: v('ln'), em: v('em'), ph: v('ph'), ts: Date.now() });
     try { sessionStorage.setItem('fc_lead', lead); localStorage.setItem('fc_lead', lead); } catch (x) {}
-    post(CONFIG.WEBHOOK_URL, payload).then(function () {
+    Promise.all([post(CONFIG.WEBHOOK_URL, payload), hubspot(CONFIG.HS_FORM_URL, payload, 'Founders Club Event 1 Jan 8 - RSVP')]).then(function () {
       var done = false;
       function next() {
         if (done) return; done = true;

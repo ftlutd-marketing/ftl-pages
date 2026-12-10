@@ -13,9 +13,9 @@
   "SPORT": "Soccer Pro",
   "HIDDEN_FORM_ID": "PJmAA0xMeMJynawvlT07",
   "NEXT_URL": "/founders-event-meet-greet-investors-thank-you",
-  "WEBHOOK_URL": "",
+  "WEBHOOK_URL": "https://services.leadconnectorhq.com/hooks/yclxxS7PDfN2MuEopX1v/webhook-trigger/ffa65f4a-6829-5a4f-940c-7a59255a9c89",
   "FOUNDING_WEBHOOK_URL": "",
-  "HS_FORM_URL": "https://api.hsforms.com/submissions/v3/integration/submit/45210805/8a4655b7-6969-4f88-8c93-d9f4fef02c98",
+  "HS_FORM_URL": "",
   "HS_FOUNDING_FORM_URL": "https://api.hsforms.com/submissions/v3/integration/submit/45210805/747f43cd-da36-4923-a2a5-65a6c99ecea1",
   "REDIRECT_TIMEOUT_MS": 8000
 };

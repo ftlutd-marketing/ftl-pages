@@ -148,8 +148,13 @@ const sh=(id,gid,t,file)=>[{t,u:`https://docs.google.com/spreadsheets/d/${id}/ed
 const NOSHEET=[{x:'No leads tab yet.'}];
 const lnk=(t,u,m,s)=>({t,u,m,s});
 
-const SPORTS=[['flag','Flag Football'],['soccer','Youth Soccer'],['vb','Volleyball'],['hoops','Basketball'],['pro','Pro Soccer']];
+const SPORTS=[['all','All sports'],['flag','Flag Football'],['soccer','Youth Soccer'],['vb','Volleyball'],['hoops','Basketball'],['pro','Pro Soccer']];
 const C=[
+{sp:'all',name:'Youth campaign report',type:'Evergreen',st:'evergreen',when:'Leads, registrations and Meta ad spend by day',
+ note:'One graph per youth campaign, with a Leads tab, a Registrations tab and a date filter. Built Dec 15, 2026. Daily totals only, no names. Public page: anyone with the link can see it.',
+ g:[
+ ['Report',[lnk('Youth campaign report','https://ftlutd-marketing.github.io/ftl-pages/campaign-report/','GitHub','ok'),code('campaign-report')]]
+ ]},
 {sp:'flag',name:'Margate Free Clinic',type:'Clinic',st:'live',when:'Sat Dec 5, 2026 · 3:30–5:30 PM',
  issues:[],
  g:[
@@ -407,7 +412,7 @@ document.getElementById('types').innerHTML=TYPES.map(t=>`<button class="tf" data
 const linkHtml=l=>l.x?`<div class="l"><span class="x">${esc(l.x)}</span></div>`:
  `<div class="l"><i class="d ${l.s||''}"></i><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a><span class="m">${esc(l.m||'')}</span></div>`;
 const OPEN=new Set();
-const SPC={flag:'#00b386',soccer:'#2f6fed',vb:'#f07b00',hoops:'#c8102e',pro:'#001434'};
+const SPC={all:'#001434',flag:'#00b386',soccer:'#2f6fed',vb:'#f07b00',hoops:'#c8102e',pro:'#001434'};
 const CATS=[{k:'Pages',c:'#2f6fed',re:/page|redirect|short/i},{k:'Registration',c:'#00a37a',re:/playmetrics links|^registration|organizer/i},{k:'Registered',c:'#00838f',re:/^registered/i},{k:'HubSpot',c:'#f05a28',re:/hubspot|segment|email/i},{k:'Automations',c:'#7c4dff',re:/workflow/i},{k:'Leads sheet',c:'#188038',re:/sheet/i},{k:'Ads & code',c:'#d81b60',re:/./}];
 const campHtml=c=>{const ni=(c.issues||[]).length;
  const buckets=CATS.map(cat=>({...cat,gs:[]}));

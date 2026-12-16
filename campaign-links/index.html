@@ -128,7 +128,7 @@ footer{color:var(--soft);font-size:13px;padding-bottom:40px}
 <script>
 {
 const HS=45210805,LOC='yclxxS7PDfN2MuEopX1v';
-const FLAG='https://go.ftlflag.com/',UTD='https://go.ftlutd.com/';
+const FLAG='https://go.ftlflag.com/',UTD='https://go.ftlutd.com/',HOOPS='https://go.ftlhoops.com/';
 const PMF='https://app.playmetrics.com/signup?clubToken=';
 const TOK={jrs:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDIyOTY2MjF8ZEZEenNOZXB1Y0VWb0l5S0tKYU96em5hZ1lOd0hCU1NkUU9lanQyL2tudz0=',margate:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDA3NDE5MzJ8NmQ5STZZVlhxVkZNa0FFRnpTcVJpSXFsTGdoYU0xL2NCR0t1VDhacHhUdz0=',flag:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDEyMzk2MDZ8TnBwZzdvMENSQmhoNVJpNW53bWZGM1hMdTNYOVFzYTU5dkNUazRRcW5Fdz0=',spring:'TG9naW4tQ2x1Yi52MS0xMDgzLTE3OTk0MjkwMzF8ZW5jeStPSHFYUG5wYm1DdFUweWJwekMyMGZNSEZwcGR6dnVzWWU1NXhobz0=',jr:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDA4MTQ1MDZ8MEcvWGhUa08rYU5qaUxHemlaM1VPdUZydkp0bHhGMDlmSkxOVFZKNXZJdz0=',fivev5:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDEyNjM5Mjl8dkV3Y0tqa3hXQVJaNzVsblU1SWI4VHdXT092Skhjb1ZnZGYxbHQzSnUxbz0=',tg:'TG9naW4tQ2x1Yi52MS0xMDgzLTE3OTk3MDY1Njd8QkFyR0lsMW1qTXhIajlwWjVEU2VFbFBaSnRLT3NHRFNpY0FaUHZxbi9OQT0='};
 const pg=(dom,path,t,s)=>({t,u:dom+path,s,m:'/'+path});
@@ -367,8 +367,8 @@ const C=[
  note:'Built Dec 16. The form on our page is the RSVP (no PlayMetrics or Praxis), so the Leads list is the list of RSVPs. Page → GHL workflow → Lead Hoops sheet + HubSpot form → confirmation, reminders and texts.',
  issues:['Build the GHL funnel (7 steps) from GHL-HANDOFF.md. Pages and short links return 404 until then.','GHL workflow is a draft: open the trigger → Fetch sample request → Save trigger, then publish.','Publish the 6 emails, then turn on the HubSpot Lead Flow.'],
  g:[
- ['Funnel pages (go.ftlutd.com)',[pg(UTD,'basketball-free-clinic-2027-01-os','Organic Social','todo'),pg(UTD,'basketball-free-clinic-2027-01-ma','Meta Ads','todo'),pg(UTD,'basketball-free-clinic-2027-01-em','Email','todo'),pg(UTD,'basketball-free-clinic-2027-01-fl','Flyer QR','todo'),pg(UTD,'basketball-free-clinic-2027-01-web','Website','todo'),pg(UTD,'basketball-free-clinic-2027-01-sms','SMS','todo'),pg(UTD,'basketball-free-clinic-2027-01-thank-you','Thank-you','todo')]],
- ['Short links & redirects',[pg(UTD,'hoops-clinic-jan27','Social / bio → -os','redir'),pg(UTD,'hoops-clinic-jan27-sms','SMS → -sms','redir')]],
+ ['Funnel pages (go.ftlhoops.com)',[pg(HOOPS,'basketball-free-clinic-2027-01-os','Organic Social','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-ma','Meta Ads','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-em','Email','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-fl','Flyer QR','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-web','Website','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-sms','SMS','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-thank-you','Thank-you','todo')]],
+ ['Short links & redirects',[pg(HOOPS,'hoops-clinic-jan27','Social / bio → -os','redir'),pg(HOOPS,'hoops-clinic-jan27-sms','SMS → -sms','redir')]],
  ['HubSpot form',fm('3b892bb6-265e-4e7b-af37-b3662f59c51b','Basketball - Clinic - Free Clinic - Jan 2027 - Interest Form')],
  ['HubSpot segments',[ls(3143,'Free Clinic - Leads',0),ls(3144,'Free Clinic - Promo Audience'),ls(3145,'Free Clinic - Sign-ups (static)',0),sup]],
  ['Workflows',[wf(1954330397,'Lead Flow: lead email (Piotr), C1, T1 text, countdown emails + texts',0),gwf('05caabc1-2980-47f1-bdd6-a31834650863','Basketball - Clinic - Free Clinic - Jan 2027 - Interest Form','draft')]],

@@ -79,7 +79,7 @@ function inDates(r){return r.d==='before'?S.from<=R0:r.d>=S.from&&r.d<=S.to}
 // names and payments: only in the private copy, the public data has no people
 function folks(box,c){
  box.appendChild(el('h2','','Who registered'));
- if(!D.private){box.appendChild(el('p','soft','Names and payments are kept in the private copy of this report, because anyone with the link can open this page.'));return}
+ if(!D.private){box.appendChild(el('p','soft','Names and payments are not on this page. They are in the private copy of this report.'));return}
  var P=(c.people?c.people.rows:[]).filter(inDates);if(!P.length){box.appendChild(el('div','none','No registrations in these dates'));return}
  var pay=P.filter(function(r){return r.paid!=null}),un=P.length-pay.length;
  if(un)box.appendChild(el('p','soft',pay.length?num(un)+(un===1?' family has':' families have')+' no payment shown: they are not in the last PlayMetrics export ('+fd(c.people.asof)+').':'No payment amounts yet: this program needs a PlayMetrics Subscriptions export.'));

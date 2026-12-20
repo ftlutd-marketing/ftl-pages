@@ -155,6 +155,11 @@ const C=[
  g:[
  ['Report',[lnk('Youth campaign report','https://ftlutd-marketing.github.io/ftl-pages/campaign-report/','GitHub','ok'),code('campaign-report')]]
  ]},
+{sp:'all',name:'Lead submissions log (all sports)',type:'Evergreen',st:'evergreen',when:'One row per sign-up from every GHL lead workflow, with time, sport, campaign, channel, UTMs',
+ note:'Every GHL Interest Form relay and IG DM workflow has the step "Log submission - All Leads". Old sign-ups backfilled Dec 18–20, 2026 (Nov 10 onward). Tags on every lead: sport + campaign + lead type. Repo: automations/lead-submissions/.',
+ g:[
+ ['Leads sheet',[lnk('FTL - All Lead Submissions','https://docs.google.com/spreadsheets/d/1No34GjuNXG7NObmlblhzZ8Jdl3u0nwlitFKF-U-x_ks/edit#gid=353329067','sheet')]]
+ ]},
 {sp:'all',name:'FTL UTD calendar (all sports)',type:'Evergreen',st:'evergreen',when:'This month + next 3, one month at a time, every sport',
  note:'Website version of the printed event calendar: Soccer Rec, Soccer Academy, Flag Football, Basketball (from monday.com), Volleyball, Men\'s Pro and Women\'s Pro (from Notion). Month buttons (opens on this month), checkboxes per sport, red line through past days and red mark on today (from the viewer's date). "Click here to print" prints the month on screen (or Save as PDF); a link downloads the full PDF. A link ending in #flag-football,basketball opens with only those sports ticked. Built Dec 21, 2026. Rebuild: campaigns/_calendar/web/build.py.',
  g:[

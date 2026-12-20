@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Instagram performance: Flag and Hoops</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0b1220);--card:light-dark(#fff,#121b2d);--ink:light-dark(#191919,#e9edf4);--soft:light-dark(#5f6570,#9aa4b4);--line:light-dark(#e4e7ec,#24304a);--navy:light-dark(#001434,#dfe8ff);--bar:light-dark(#257de0,#4d9bf0);--bar2:light-dark(#008a17,#3fbf55);--chip:light-dark(#fff,#18233a);--grid:light-dark(#e7e7e7,#1f2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto;padding:28px max(16px,3vw) 56px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:750;margin:0 0 6px;color:var(--navy)}
+h2{font-size:18px;font-weight:700;margin:32px 0 12px;color:var(--navy)}
+p{margin:0}.soft{color:var(--soft);font-size:14px}
+button,select{font:inherit;color:inherit}
+.filters{display:grid;gap:12px;margin:20px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;align-items:center}
+.row>span{font-size:14px;font-weight:600;color:var(--navy)}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+:is(button,a,svg,th):focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tile b{display:block;font-size:30px;line-height:1.2;font-weight:650;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile small{display:block;color:var(--soft);font-size:13px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px}
+.card h3{font-size:16px;margin:0 0 2px}
+.plot{position:relative;margin-top:10px}.plot svg{display:block;width:100%;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#191919;color:#fff;border-radius:6px;padding:6px 9px;font-size:13px;white-space:nowrap;top:0;z-index:2}
+.none{display:flex;align-items:center;justify-content:center;min-height:110px;text-align:center;background:var(--bg);border-radius:8px;color:var(--soft);font-size:14px;padding:12px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--soft);font-weight:600;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+tr:last-child td{border-bottom:0}tfoot td{font-weight:700;border-top:1px solid var(--soft)}
+#posts th[data-k]{cursor:pointer;user-select:none}#posts th[aria-sort=descending]::after{content:" ↓"}#posts th[aria-sort=ascending]::after{content:" ↑"}
+.post{display:flex;gap:12px;align-items:center;text-align:left;white-space:normal;min-width:300px}
+.post img,.post .ph{width:56px;height:56px;border-radius:6px;object-fit:cover;flex:none;background:var(--line)}
+.post a{color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;max-width:44ch}
+.post a:hover{text-decoration:underline}
+.post .m{font-size:12px;color:var(--soft);margin-top:2px}
+.kw{display:inline-block;border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px;margin-left:4px;color:var(--soft)}
+td.hi{color:var(--bar2);font-weight:700}
+.notes{margin:0;padding-left:20px;color:var(--soft);font-size:14px;max-width:80ch}.notes li{margin:5px 0}
+.lock{background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;cursor:pointer;font-size:14px;color:var(--soft)}
+.gate{max-width:420px;margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px}
+.gate label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.gate label[for]{color:var(--ink);font-weight:600}
+.gate input[type=password]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:16px;min-height:44px;background:var(--chip);color:var(--ink)}
+.gate input[type=checkbox]{width:18px;height:18px;margin:0}
+.gate button{background:var(--navy);border:0;color:var(--bg);border-radius:8px;min-height:44px;font-weight:600;cursor:pointer}.gate button:disabled{opacity:.6}
+.err{color:#d0342c;font-size:14px}
+.more{margin-top:10px;border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:24px}.row{grid-template-columns:1fr;gap:6px}}
+</style></head><body>
+<div class="in">
+<h1 id="hl">Instagram performance: Flag Football and Hoops</h1>
+<p class="soft"><span id="upd">Loading…</span> <button type="button" class="lock" id="lock" hidden>Lock</button></p>
+<div class="gate" id="gate" hidden><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"><label class="keep"><input type="checkbox" id="keep"> Stay signed in on this device</label><button type="button" id="go">Open dashboard</button><p class="err" id="err" role="alert" hidden></p></div>
+<div id="app" hidden>
+<div class="filters">
+<div class="row"><span>Dates</span><div class="grp" id="f-pre" role="group" aria-label="Dates"></div></div>
+<div class="row"><span>Account</span><div class="grp" id="f-acc" role="group" aria-label="Account"></div></div>
+<div class="row"><span>Post type</span><div class="grp" id="f-kind" role="group" aria-label="Post type"></div></div>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="two">
+<div><h2>Views by day posted</h2><div class="card"><p class="soft">Lifetime views of the posts published each day</p><div class="plot" id="c-views"></div></div></div>
+<div><h2>Leads from Instagram by day</h2><div class="card"><p class="soft">Comments that got the link by DM, plus sign-ups from Instagram links</p><div class="plot" id="c-leads"></div></div></div>
+</div>
+<h2>Leads by campaign</h2><div class="tw"><table id="camps"></table></div>
+<h2>Every post</h2><p class="soft" style="margin:-6px 0 10px">Click a column to sort. Engagement rate = likes, comments, shares and saves ÷ accounts reached.</p>
+<div class="tw"><table id="posts"></table></div><button type="button" class="more" id="more" hidden>Show all posts</button>
+<h2>How the numbers are counted</h2>
+<ul class="notes">
+<li>Post numbers come from Instagram and are lifetime totals, so a post's views keep growing after the day it went up. The date filter picks posts by the day they were published.</li>
+<li>Views count every time the post was played or shown. Accounts reached counts each person once per post. Engagement is likes, comments, shares and saves.</li>
+<li>A lead is one person per campaign who came from Instagram, in one of three ways. Commented: they commented the keyword and got the link by DM. Signed up via DM link: they filled in the interest form from that DM link. Signed up via bio or social link: they filled in the form on the organic social page (the link in bio, stories, or a Facebook post, which use the same page). Meta ads leads are not counted here.</li>
+<li>Someone who comments and then signs up from the DM link can count twice: the comment creates an Instagram-only contact that cannot be matched to the form.</li>
+<li>Leads on a post: comments and DM-link sign-ups are credited to the latest post of that account whose caption asks for that keyword, posted before the comment. Bio and social link sign-ups cannot be tied to a post, so they show in the totals and by campaign only.</li>
+<li>Leads come from the All Lead Submissions sheet, plus the older sign-ups (to Dec 18) prepared for it but not yet written in. Instagram returns the latest 100 Flag posts (back to Feb 27, 2026).</li>
+<li>Stories are not included: Instagram only keeps their numbers for 24 hours.</li>
+<li>Days are Florida time.</li>
+</ul>
+</div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',MS=864e5;
+const S={pre:'30',acc:'all',kind:'all',sort:'d',dir:-1,all:false};
+const ACC={all:'Both',flag:'Flag Football',hoops:'Hoops'},KIND={all:'All',reel:'Reels',photo:'Photos',carousel:'Carousels'};
+const KL={reel:'Reel',photo:'Photo',carousel:'Carousel',video:'Video'};
+const PRE=[['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['month','This month'],['all','All time']];
+const CN={'flag-spring-2027':'Flag Spring 2027','flag-winter-camp-2026-12':'Flag Winter Camp (Dec)','flag-holiday-cup-2026-12':'Flag Holiday Cup (Dec)','flag-free-clinic-2026-12':'Flag Free Clinic (Dec)','flag-clinic-margate-2026-12':'Flag Clinic Margate (Dec 5)','basketball-free-clinic-2027-01':'Hoops Free Clinic (Jan 10)','hoops-seasonal-league':'Hoops Winter League','basketball-academy-free-session':'Hoops Academy Free Session'};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const num=v=>Math.round(v).toLocaleString('en-US');
+const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'–';
+const ut=d=>Date.parse(d+'T00:00:00Z'),add=(d,n)=>new Date(ut(d)+n*MS).toISOString().slice(0,10);
+const fd=(d,wk)=>new Date(ut(d)).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',weekday:wk?'short':undefined});
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+let D,first;
+function range(){const t=today;if(S.pre==='all')return[first,t];if(S.pre==='month')return[t.slice(0,8)+'01',t];return[add(t,1-(+S.pre)),t]}
+const inAcc=s=>S.acc==='all'||s===S.acc;
+const eng=p=>p.likes+p.comments+p.shares+p.saves;
+function chips(id,opts,key){const g=$(id);opts.forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.dataset.k=k;b.onclick=()=>{S[key]=k;S.all=false;render()};g.appendChild(b)})}
+function tile(T,l,v,s){const e=el('div','tile');e.appendChild(el('span','soft',l));e.appendChild(el('b','',v));if(s)e.appendChild(el('small','',s));T.appendChild(e)}
+function series(f,t,val){const n=Math.round((ut(t)-ut(f))/MS)+1,st=n>100?7:1,o=[];for(let a=0;a<n;a+=st){const lo=add(f,a),hi=add(f,Math.min(a+st,n)-1);let v=0,x=[0,0,0];for(let d=lo;d<=hi;d=add(d,1)){const r=val(d);v+=r[0];for(let j=0;j<3;j++)x[j]+=r[j+1]||0}o.push({f:lo,l:hi,v,x})}return o}
+function chart(box,B,word,color,extra){
+ box.textContent='';const max=Math.max(0,...B.map(b=>b.v));if(!max){box.appendChild(el('div','none','No '+word[1]+' in these dates'));return}
+ const W=Math.max(260,box.clientWidth||480),H=180,L=44,R=6,T=20,P=24,steps=[1,2,5,10,20,25,50,100,200,250,500,1e3,2e3,2500,5e3,1e4,2e4,25e3,5e4,1e5,2e5,25e4,5e5,1e6];
+ let i=0;while(steps[i]*4<max&&i<steps.length-1)i++;const step=steps[i],top=Math.ceil(max/step)*step,w=(W-L-R)/B.length,bw=Math.max(1.5,Math.min(24,w-2)),y=v=>H-P-(H-P-T)*v/top;
+ const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,height:H,tabindex:0,role:'img','aria-label':word[1]+' per '+(B[0].f===B[0].l?'day':'week')+'. Use arrow keys to read each bar.'});
+ const fill=getComputedStyle(document.documentElement).getPropertyValue('--soft');
+ for(let v=0;v<=top;v+=step){s.appendChild(sv('line',{x1:L,x2:W-R,y1:y(v)+.5,y2:y(v)+.5,stroke:'var(--grid)'}));const t=sv('text',{x:L-7,y:y(v)+4,'text-anchor':'end','font-size':12,fill});t.textContent=v>=1e4?num(v/1e3)+'k':num(v);s.appendChild(t)}
+ const bars=B.map((b,k)=>{if(!b.v)return null;const x=L+k*w+(w-bw)/2,t=y(b.v),r=Math.min(4,bw/2,H-P-t),p=sv('path',{d:`M${x} ${H-P}V${t+r}Q${x} ${t} ${x+r} ${t}H${x+bw-r}Q${x+bw} ${t} ${x+bw} ${t+r}V${H-P}Z`,style:'fill:var('+color+')'});s.appendChild(p);return p});
+ const nt=Math.min(B.length,Math.max(2,Math.floor(W/95))),seen={};
+ for(let q=0;q<nt;q++){const k=nt<2?0:Math.round(q*(B.length-1)/(nt-1));if(seen[k])continue;seen[k]=1;const an=B.length>2&&k===B.length-1?'end':B.length>2&&!k?'start':'middle',tx=sv('text',{x:an==='end'?W-R:an==='start'?L:L+(k+.5)*w,y:H-6,'text-anchor':an,'font-size':12,fill});tx.textContent=fd(B[k].f);s.appendChild(tx)}
+ const tip=el('div','tip');tip.hidden=true;let cur=-1;
+ function show(k){if(k<0||k>=B.length)return;if(bars[cur])bars[cur].style.opacity=1;cur=k;if(bars[k])bars[k].style.opacity=.7;const b=B[k];tip.textContent='';tip.appendChild(el('b','',num(b.v)));tip.appendChild(document.createTextNode(' '+(b.v===1?word[0]:word[1])+(extra?extra(b):'')+' · '+(b.f===b.l?fd(b.f,1):fd(b.f)+' – '+fd(b.l))));tip.hidden=false;const px=(L+(k+.5)*w)*box.clientWidth/W;tip.style.left=Math.max(0,Math.min(box.clientWidth-tip.offsetWidth,px-tip.offsetWidth/2))+'px'}
+ function hide(){if(bars[cur])bars[cur].style.opacity=1;cur=-1;tip.hidden=true}
+ s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),k=Math.floor(((e.clientX-r.left)*W/r.width-L)/w);k<0||k>=B.length?hide():show(k)});
+ s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});s.addEventListener('blur',hide);
+ s.addEventListener('focus',()=>{if(cur<0)show(B.length-1)});
+ s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){show(Math.max(0,cur-1));e.preventDefault()}if(e.key==='ArrowRight'){show(Math.min(B.length-1,cur+1));e.preventDefault()}});
+ box.appendChild(s);box.appendChild(tip)}
+const COLS=[['post','Post'],['d','Date'],['views','Views'],['reach','Reached'],['likes','Likes'],['comments','Comments'],['shares','Shares'],['saves','Saves'],['er','Engagement rate'],['watch','Avg watch'],['leads','Leads']];
+function render(){
+ [['f-pre','pre'],['f-acc','acc'],['f-kind','kind']].forEach(([id,k])=>$(id).querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));
+ const [f,t]=range(),P=D.posts.filter(p=>inAcc(p.sport)&&p.d>=f&&p.d<=t&&(S.kind==='all'||p.kind===S.kind||(S.kind==='reel'&&p.kind==='video')));
+ const tot=P.reduce((a,p)=>{a.v+=p.views;a.r+=p.reach;a.e+=eng(p);return a},{v:0,r:0,e:0});
+ const ld=d=>{let r=[0,0,0,0];for(const s in D.leads)if(inAcc(s)&&D.leads[s][d])D.leads[s][d].forEach((v,i)=>r[i]+=v);return r};
+ const LB=series(f,t,ld),lt=LB.reduce((a,b)=>[a[0]+b.v,a[1]+b.x[0],a[2]+b.x[1],a[3]+b.x[2]],[0,0,0,0]);
+ const fol=Object.entries(D.accounts).filter(([s])=>inAcc(s)),fsum=fol.reduce((a,[,x])=>a+x.followers,0);
+ let gain=0,gd=0;fol.forEach(([,x])=>{for(const d in x.days)if(d>=f&&d<=t){gain+=x.days[d][1];gd=1}});
+ const T=$('tiles');T.textContent='';
+ tile(T,'Views',num(tot.v),num(P.length)+(P.length===1?' post':' posts'));
+ tile(T,'Accounts reached',num(tot.r),'Summed per post');
+ tile(T,'Engagement',num(tot.e),'Likes, comments, shares, saves');
+ tile(T,'Engagement rate',pct(tot.e,tot.r),'Engagement ÷ reached');
+ tile(T,'Leads from Instagram',num(lt[0]),num(lt[1])+' commented, '+num(lt[2]+lt[3])+' signed up');
+ tile(T,'Followers',num(fsum),gd?'+'+num(gain)+' new in these dates':'');
+ const who=S.acc==='all'?'Flag and Hoops':ACC[S.acc],when=PRE.find(p=>p[0]===S.pre)[1].toLowerCase();
+ $('hl').textContent=`${who} on Instagram: ${num(tot.v)} views and ${num(lt[0])} ${lt[0]===1?'lead':'leads'}, ${when}`;
+ const byDay={};P.forEach(p=>byDay[p.d]=(byDay[p.d]||0)+p.views);
+ chart($('c-views'),series(f,t,d=>[byDay[d]||0]),['view','views'],'--bar');
+ chart($('c-leads'),LB,['lead','leads'],'--bar2',b=>` (${b.x[0]} commented, ${b.x[1]} via DM link, ${b.x[2]} via bio or social link)`);
+ // campaigns
+ const C=Object.entries(D.campaigns).filter(([,c])=>inAcc(c.sport)).map(([id,c])=>{let s=[0,0,0,0];for(const d in c.days)if(d>=f&&d<=t)c.days[d].forEach((v,i)=>s[i]+=v);return{id,c,s}}).filter(x=>x.s[0]).sort((a,b)=>b.s[0]-a.s[0]);
+ const ct=$('camps');ct.textContent='';
+ if(!C.length){ct.innerHTML='<tbody><tr><td>No Instagram leads in these dates</td></tr></tbody>'}else{
+  const h=el('thead'),hr=el('tr');['Campaign','Keyword','Commented','Signed up via DM link','Signed up via bio or social link','Leads'].forEach(x=>hr.appendChild(el('th','',x)));h.appendChild(hr);ct.appendChild(h);
+  const b=el('tbody');C.forEach(x=>{const r=el('tr');[CN[x.id]||x.id,x.c.kw||'–',num(x.s[1]),num(x.s[2]),num(x.s[3]),num(x.s[0])].forEach(v=>r.appendChild(el('td','',v)));b.appendChild(r)});ct.appendChild(b);
+  const ft=el('tfoot'),fr=el('tr');['Total','',num(lt[1]),num(lt[2]),num(lt[3]),num(lt[0])].forEach(v=>fr.appendChild(el('td','',v)));ft.appendChild(fr);ct.appendChild(ft)}
+ // posts
+ const val=(p,k)=>k==='er'?(p.reach?eng(p)/p.reach:0):k==='post'?p.cap:p[k];
+ const Q=P.slice().sort((a,b)=>{const x=val(a,S.sort),y=val(b,S.sort);return (x<y?-1:x>y?1:0)*S.dir});
+ const best=Math.max(0,...P.map(p=>p.views));
+ const pt=$('posts');pt.textContent='';const h=el('thead'),hr=el('tr');
+ COLS.forEach(([k,l])=>{const th=el('th','',l);th.dataset.k=k;th.tabIndex=0;if(S.sort===k)th.setAttribute('aria-sort',S.dir<0?'descending':'ascending');const go=()=>{if(S.sort===k)S.dir=-S.dir;else{S.sort=k;S.dir=k==='post'?1:-1}render()};th.onclick=go;th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}};hr.appendChild(th)});
+ h.appendChild(hr);pt.appendChild(h);const b=el('tbody');
+ (S.all?Q:Q.slice(0,50)).forEach(p=>{const r=el('tr'),c=el('td'),w=el('div','post');
+  if(p.img){const im=el('img');im.src=p.img;im.alt='';im.loading='lazy';w.appendChild(im)}else w.appendChild(el('div','ph'));
+  const tx=el('div'),a=el('a','',p.cap||'(no caption)');a.href=p.url;a.target='_blank';a.rel='noopener';tx.appendChild(a);
+  const m=el('div','m',(S.acc==='all'?ACC[p.sport]+' · ':'')+KL[p.kind]);p.kw.forEach(k=>m.appendChild(el('span','kw',k)));tx.appendChild(m);w.appendChild(tx);c.appendChild(w);r.appendChild(c);
+  [fd(p.d),num(p.views),num(p.reach),num(p.likes),num(p.comments),num(p.shares),num(p.saves),pct(eng(p),p.reach),p.watch?p.watch+'s':'–',p.leads?num(p.leads):'–'].forEach((v,i)=>{const td=el('td','',v);if((i===1&&p.views===best&&best)||(i===9&&p.leads))td.className='hi';r.appendChild(td)});b.appendChild(r)});
+ if(!Q.length){const r=el('tr'),td=el('td','','No posts in these dates');td.colSpan=COLS.length;r.appendChild(td);b.appendChild(r)}
+ pt.appendChild(b);$('more').hidden=S.all||Q.length<=50;$('more').textContent='Show all '+Q.length+' posts'}
+function start(d){D=d;first=D.posts.reduce((m,p)=>p.d<m?p.d:m,today);$('app').hidden=false;
+const u=new Date(D.updated);
+$('upd').textContent='Views, engagement and leads from @'+D.accounts.flag.username+' and @'+D.accounts.hoops.username+'. Updated '+u.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' Florida time.';
+chips('f-pre',PRE,'pre');chips('f-acc',Object.entries(ACC),'acc');chips('f-kind',Object.entries(KIND),'kind');
+$('more').onclick=()=>{S.all=true;render()};
+addEventListener('claude:export',e=>e.detail.setRows('#posts',D.posts.map(p=>({Account:ACC[p.sport],Date:p.d,Type:KL[p.kind],Caption:p.cap,Link:p.url,Views:p.views,Reached:p.reach,Likes:p.likes,Comments:p.comments,Shares:p.shares,Saves:p.saves,'Engagement rate':pct(eng(p),p.reach),Leads:p.leads}))));
+render();let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(render,150)})}
+var KEY='ftl-social-key',X=window.crypto&&crypto.subtle;
+function un(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+function b64(a){return btoa(String.fromCharCode.apply(0,new Uint8Array(a)))}
+function each(f){[function(){return localStorage},function(){return sessionStorage}].forEach(function(g){try{f(g())}catch(e){}})}
+function saved(salt){var k='';each(function(s){var v=(s.getItem(KEY)||'').split('|');if(!k&&v[0]===salt)k=v[1]||''});return k}
+function forget(){each(function(s){s.removeItem(KEY)})}
+function derive(pw,e){return X.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return X.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(e.salt),iterations:e.iter},k,512)}).then(b64)}
+function open_(k64,e){var k=un(k64),iv=un(e.iv),ct=un(e.ct),m=new Uint8Array(iv.length+ct.length);m.set(iv);m.set(ct,iv.length);
+ return X.importKey('raw',k.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']).then(function(h){return X.verify('HMAC',h,un(e.mac),m)}).then(function(ok){if(!ok)throw 'wrong';return X.importKey('raw',k.slice(0,32),'AES-CBC',false,['decrypt'])}).then(function(a){return X.decrypt({name:'AES-CBC',iv:iv},a,ct)}).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+function enter(d){$('gate').hidden=true;$('pw').value='';$('lock').hidden=false;$('lock').onclick=function(){forget();location.reload()};start(d)}
+function gate(e){$('upd').textContent='Enter the password to see the dashboard.';$('gate').hidden=false;
+ function go(){var pw=$('pw').value.trim();if(!pw||$('go').disabled)return;$('go').disabled=true;$('go').textContent='Opening…';$('err').hidden=true;
+  derive(pw,e).then(function(k){return open_(k,e).then(function(d){forget();try{($('keep').checked?localStorage:sessionStorage).setItem(KEY,e.salt+'|'+k)}catch(x){}enter(d)})}).catch(function(x){if(x!=='wrong')console.error(x);$('err').textContent=x==='wrong'?'That password is not right. Try again.':'The dashboard could not be opened in this browser.';$('err').hidden=false;$('pw').select()}).then(function(){$('go').disabled=false;$('go').textContent='Open dashboard'})}
+ $('go').onclick=go;$('pw').onkeydown=function(v){if(v.key==='Enter'){v.preventDefault();go()}}}
+if(!X)$('upd').textContent='Open this page over https to see the dashboard.';else fetch('data.enc.json'+'?t='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(e){var k=saved(e.salt);if(!k)return gate(e);return open_(k,e).then(enter,function(){forget();gate(e)})}).catch(function(e){console.error(e);$('upd').textContent='The dashboard could not be loaded. Refresh the page in a minute.'});
+
+}
+</script>
+</body></html>

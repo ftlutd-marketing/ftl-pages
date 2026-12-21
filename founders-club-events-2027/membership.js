@@ -2,8 +2,11 @@
 /* ftl-favicon:start */
 (function () {
   var h = document.head; if (!h) return;
-  [].slice.call(h.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]')).forEach(function (l) { l.parentNode.removeChild(l); });
-  h.insertAdjacentHTML('beforeend', "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://ftlutd-marketing.github.io/ftl-pages/favicons/utd-32.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"https://ftlutd-marketing.github.io/ftl-pages/favicons/utd-192.png\"><link rel=\"apple-touch-icon\" href=\"https://ftlutd-marketing.github.io/ftl-pages/favicons/utd-180.png\">");
+  var base = "https://ftlutd-marketing.github.io/ftl-pages/favicons";
+  function clean() { [].slice.call(h.querySelectorAll('link[rel~="icon"],link[rel="apple-touch-icon"]')).forEach(function (l) { if ((l.getAttribute('href') || '').indexOf(base) !== 0) l.parentNode.removeChild(l); }); }
+  clean();
+  if (!h.querySelector('link[href^="' + base + '"]')) h.insertAdjacentHTML('beforeend', "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"https://ftlutd-marketing.github.io/ftl-pages/favicons/utd-32.png\"><link rel=\"icon\" type=\"image/png\" sizes=\"192x192\" href=\"https://ftlutd-marketing.github.io/ftl-pages/favicons/utd-192.png\"><link rel=\"apple-touch-icon\" href=\"https://ftlutd-marketing.github.io/ftl-pages/favicons/utd-180.png\">");
+  if (window.MutationObserver) new MutationObserver(clean).observe(h, { childList: true });
 })();
 /* ftl-favicon:end */
 (function () {

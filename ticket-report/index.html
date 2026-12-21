@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticketing report: FTL UTD</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0b1220);--card:light-dark(#fff,#121b2d);--ink:light-dark(#191919,#e9edf4);--soft:light-dark(#5f6570,#9aa4b4);--line:light-dark(#e4e7ec,#24304a);--navy:light-dark(#001434,#dfe8ff);--bar:light-dark(#257de0,#4d9bf0);--bar2:light-dark(#008a17,#3fbf55);--chip:light-dark(#fff,#18233a);--grid:light-dark(#e7e7e7,#1f2a40)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1240px;margin:0 auto;padding:28px max(16px,3vw) 56px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.15;font-weight:750;margin:0 0 6px;color:var(--navy)}
+h2{font-size:18px;font-weight:700;margin:32px 0 12px;color:var(--navy)}
+p{margin:0}.soft{color:var(--soft);font-size:14px}
+button,select{font:inherit;color:inherit}
+.filters{display:grid;gap:12px;margin:20px 0 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;align-items:center}
+.row>span,.row>label{font-size:14px;font-weight:600;color:var(--navy)}
+.grp{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
+.chip:hover{border-color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--bg)}
+select{border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;max-width:420px;width:100%}
+:is(button,a,svg,select):focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tile,.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tile b{display:block;font-size:30px;line-height:1.2;font-weight:650;color:var(--navy);font-variant-numeric:tabular-nums}
+.tile small{display:block;color:var(--soft);font-size:13px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px;align-items:start}
+.plot{position:relative;margin-top:10px}.plot svg{display:block;width:100%;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#191919;color:#fff;border-radius:6px;padding:6px 9px;font-size:13px;white-space:nowrap;top:0;z-index:2}
+.none{display:flex;align-items:center;justify-content:center;min-height:110px;text-align:center;background:var(--bg);border-radius:8px;color:var(--soft);font-size:14px;padding:12px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th{color:var(--soft);font-weight:600;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+td:first-child{white-space:normal;min-width:180px}
+tr:last-child td{border-bottom:0}tfoot td{font-weight:700;border-top:1px solid var(--soft)}
+td .m{display:block;font-size:12px;color:var(--soft)}
+.notes{margin:0;padding-left:20px;color:var(--soft);font-size:14px;max-width:80ch}.notes li{margin:5px 0}
+.lock{background:none;border:0;padding:0;margin-left:6px;text-decoration:underline;cursor:pointer;font-size:14px;color:var(--soft)}
+.gate{max-width:420px;margin:24px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:12px}
+.gate label{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.gate label[for]{color:var(--ink);font-weight:600}
+.gate input[type=password]{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:16px;min-height:44px;background:var(--chip);color:var(--ink)}
+.gate input[type=checkbox]{width:18px;height:18px;margin:0}
+.gate button{background:var(--navy);border:0;color:var(--bg);border-radius:8px;min-height:44px;font-weight:600;cursor:pointer}.gate button:disabled{opacity:.6}
+.err{color:#d0342c;font-size:14px}
+.more{margin-top:10px;border:1px solid var(--line);background:var(--chip);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+@media(max-width:560px){.tiles{grid-template-columns:1fr 1fr}.tile b{font-size:24px}.row{grid-template-columns:1fr;gap:6px}}
+</style></head><body>
+<div class="in">
+<h1 id="hl">Ticketing report</h1>
+<p class="soft"><span id="upd">Loading…</span> <button type="button" class="lock" id="lock" hidden>Lock</button></p>
+<div class="gate" id="gate" hidden><label for="pw">Password</label><input type="password" id="pw" autocomplete="current-password"><label class="keep"><input type="checkbox" id="keep"> Stay signed in on this device</label><button type="button" id="go">Open report</button><p class="err" id="err" role="alert" hidden></p></div>
+<div id="app" hidden>
+<div class="filters">
+<div class="row"><span>Dates sold</span><div class="grp" id="f-pre" role="group" aria-label="Dates sold"></div></div>
+<div class="row"><span>Product</span><div class="grp" id="f-kind" role="group" aria-label="Product"></div></div>
+<div class="row"><label for="f-ev">Event</label><select id="f-ev"></select></div>
+</div>
+<div class="tiles" id="tiles"></div>
+<div class="two">
+<div><h2>Sales by day</h2><div class="card"><p class="soft">What buyers paid, without vivenu's buyer fees</p><div class="plot" id="c-sales"></div></div></div>
+<div><h2>Tickets issued by day</h2><div class="card"><p class="soft">Paid and free tickets, on the day they were issued</p><div class="plot" id="c-tix"></div></div></div>
+</div>
+<h2>By event</h2><div class="tw"><table id="t-ev"></table></div>
+<div class="two">
+<div><h2>Tickets by type</h2><div class="tw"><table id="t-type"></table></div><button type="button" class="more" id="more-type" hidden></button></div>
+<div><h2>Tickets by seating area</h2><div class="tw"><table id="t-area"></table></div></div>
+</div>
+<div class="two">
+<div><h2>By sales channel</h2><div class="tw"><table id="t-ch"></table></div></div>
+<div><h2>Coupons used</h2><div class="tw"><table id="t-cp"></table></div><button type="button" class="more" id="more-cp" hidden></button></div>
+</div>
+<div class="two">
+<div><h2>Where buyers live</h2><p class="soft" style="margin:-6px 0 10px">Paid orders by the town on the order. Towns with fewer than 5 orders in total are left out.</p><div class="tw"><table id="t-city"></table></div><button type="button" class="more" id="more-city" hidden></button></div>
+<div><h2>New customers by day</h2><div class="card"><p class="soft">New customer accounts in vivenu, all products</p><div class="plot" id="c-cust"></div></div></div>
+</div>
+<h2>How the numbers are counted</h2>
+<ul class="notes">
+<li>Everything comes from vivenu (tickets.ftlutd.com) and is refreshed every morning. Dates are the day an order was placed or a ticket was issued, Florida time, not the day of the match.</li>
+<li>Sales are completed, paid orders (online, box office and paid orders entered by staff), counted at what the buyer paid minus vivenu's buyer fees. Buyer fees are shown on their own. Canceled orders and chargebacks are left out of sales and shown under Canceled.</li>
+<li>Wave Pass monthly plans show each payment on the day it was charged.</li>
+<li>Tickets count only valid tickets. When a ticket is transferred or reissued, vivenu keeps the old copy as invalid, so each seat is counted once. A ticket is paid when it carries a price; comps, academy, school, sponsor and staff tickets are free.</li>
+<li>Test events are left out. Attendance (scans at the gate) is not included: the vivenu API key cannot read scans.</li>
+</ul>
+</div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',MS=864e5;
+const S={pre:'all',kind:'all',ev:'',all:{}};
+const KIND=[['all','All'],['match','Matches'],['pass','Wave Pass'],['deposit','Deposits and 2027 season'],['parking','Parking'],['other','Other']];
+const PRE=[['7','Last 7 days'],['30','Last 30 days'],['90','Last 90 days'],['month','This month'],['all','All time']];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+const num=v=>Math.round(v).toLocaleString('en-US');
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const usd2=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const ut=d=>Date.parse(d+'T00:00:00Z'),add=(d,n)=>new Date(ut(d)+n*MS).toISOString().slice(0,10);
+const fd=(d,wk,yr)=>new Date(ut(d)).toLocaleDateString('en-US',{timeZone:'UTC',month:'short',day:'numeric',weekday:wk?'short':undefined,year:yr?'numeric':undefined});
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+let D,first;
+function range(){const t=today;if(S.pre==='all')return[first,t];if(S.pre==='month')return[t.slice(0,8)+'01',t];return[add(t,1-(+S.pre)),t]}
+function chips(id,opts,key){const g=$(id);opts.forEach(([k,l])=>{const b=el('button','chip',l);b.type='button';b.dataset.k=k;b.onclick=()=>{S[key]=k;if(key==='kind')S.ev='';S.all={};render()};g.appendChild(b)})}
+function tile(T,l,v,s){const e=el('div','tile');e.appendChild(el('span','soft',l));e.appendChild(el('b','',v));if(s)e.appendChild(el('small','',s));T.appendChild(e)}
+function series(f,t,val){const n=Math.round((ut(t)-ut(f))/MS)+1,st=n>100?7:1,o=[];for(let a=0;a<n;a+=st){const lo=add(f,a),hi=add(f,Math.min(a+st,n)-1);let v=0,x=[0,0];for(let d=lo;d<=hi;d=add(d,1)){const r=val(d);v+=r[0];x[0]+=r[1]||0;x[1]+=r[2]||0}o.push({f:lo,l:hi,v,x})}return o}
+function chart(box,B,word,color,extra,money){
+ box.textContent='';const max=Math.max(0,...B.map(b=>b.v));if(!max){box.appendChild(el('div','none','No '+word[1]+' in these dates'));return}
+ const W=Math.max(260,box.clientWidth||480),H=180,L=money?52:44,R=6,T=20,P=24,steps=[1,2,5,10,20,25,50,100,200,250,500,1e3,2e3,2500,5e3,1e4,2e4,25e3,5e4,1e5,2e5,25e4,5e5,1e6];
+ let i=0;while(steps[i]*4<max&&i<steps.length-1)i++;const step=steps[i],top=Math.ceil(max/step)*step,w=(W-L-R)/B.length,bw=Math.max(1.5,Math.min(24,w-2)),y=v=>H-P-(H-P-T)*v/top;
+ const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,height:H,tabindex:0,role:'img','aria-label':word[1]+' per '+(B[0].f===B[0].l?'day':'week')+'. Use arrow keys to read each bar.'});
+ const fill=getComputedStyle(document.documentElement).getPropertyValue('--soft');
+ for(let v=0;v<=top;v+=step){s.appendChild(sv('line',{x1:L,x2:W-R,y1:y(v)+.5,y2:y(v)+.5,stroke:'var(--grid)'}));const t=sv('text',{x:L-7,y:y(v)+4,'text-anchor':'end','font-size':12,fill});t.textContent=(money?'$':'')+(v>=1e4?num(v/1e3)+'k':num(v));s.appendChild(t)}
+ const bars=B.map((b,k)=>{if(!b.v)return null;const x=L+k*w+(w-bw)/2,t=y(b.v),r=Math.min(4,bw/2,H-P-t),p=sv('path',{d:`M${x} ${H-P}V${t+r}Q${x} ${t} ${x+r} ${t}H${x+bw-r}Q${x+bw} ${t} ${x+bw} ${t+r}V${H-P}Z`,style:'fill:var('+color+')'});s.appendChild(p);return p});
+ const nt=Math.min(B.length,Math.max(2,Math.floor(W/95))),seen={};
+ for(let q=0;q<nt;q++){const k=nt<2?0:Math.round(q*(B.length-1)/(nt-1));if(seen[k])continue;seen[k]=1;const an=B.length>2&&k===B.length-1?'end':B.length>2&&!k?'start':'middle',tx=sv('text',{x:an==='end'?W-R:an==='start'?L:L+(k+.5)*w,y:H-6,'text-anchor':an,'font-size':12,fill});tx.textContent=fd(B[k].f);s.appendChild(tx)}
+ const tip=el('div','tip');tip.hidden=true;let cur=-1;
+ function show(k){if(k<0||k>=B.length)return;if(bars[cur])bars[cur].style.opacity=1;cur=k;if(bars[k])bars[k].style.opacity=.7;const b=B[k];tip.textContent='';tip.appendChild(el('b','',money?usd(b.v):num(b.v)));tip.appendChild(document.createTextNode((money?'':' '+(b.v===1?word[0]:word[1]))+(extra?extra(b):'')+' · '+(b.f===b.l?fd(b.f,1):fd(b.f)+' – '+fd(b.l))));tip.hidden=false;const px=(L+(k+.5)*w)*box.clientWidth/W;tip.style.left=Math.max(0,Math.min(box.clientWidth-tip.offsetWidth,px-tip.offsetWidth/2))+'px'}
+ function hide(){if(bars[cur])bars[cur].style.opacity=1;cur=-1;tip.hidden=true}
+ s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),k=Math.floor(((e.clientX-r.left)*W/r.width-L)/w);k<0||k>=B.length?hide():show(k)});
+ s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});s.addEventListener('blur',hide);
+ s.addEventListener('focus',()=>{if(cur<0)show(B.length-1)});
+ s.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){show(Math.max(0,cur-1));e.preventDefault()}if(e.key==='ArrowRight'){show(Math.min(B.length-1,cur+1));e.preventDefault()}});
+ box.appendChild(s);box.appendChild(tip)}
+// table: head = labels, rows = arrays of cells (string or [text, small]), foot = array or null
+function table(id,head,rows,foot,empty,limit){
+ const t=$(id);t.textContent='';const h=el('thead'),hr=el('tr');head.forEach(x=>hr.appendChild(el('th','',x)));h.appendChild(hr);t.appendChild(h);
+ const b=el('tbody');const R=limit&&!S.all[id]?rows.slice(0,limit):rows;
+ R.forEach(r=>{const tr=el('tr');r.forEach(c=>{const td=el('td');if(Array.isArray(c)){td.appendChild(document.createTextNode(c[0]));td.appendChild(el('span','m',c[1]))}else td.textContent=c;tr.appendChild(td)});b.appendChild(tr)});
+ if(!rows.length){const tr=el('tr'),td=el('td','',empty);td.colSpan=head.length;tr.appendChild(td);b.appendChild(tr)}
+ t.appendChild(b);if(foot&&rows.length>1){const f=el('tfoot'),fr=el('tr');foot.forEach(x=>fr.appendChild(el('td','',x)));f.appendChild(fr);t.appendChild(f)}
+ const m=$('more-'+id.slice(2));if(m){m.hidden=!limit||S.all[id]||rows.length<=limit;m.textContent='Show all '+rows.length;m.onclick=()=>{S.all[id]=1;render()}}}
+function render(){
+ [['f-pre','pre'],['f-kind','kind']].forEach(([id,k])=>$(id).querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S[k])));
+ const E=D.events,inK=e=>E[e]&&(S.kind==='all'||E[e].kind===S.kind)&&(!S.ev||e===S.ev);
+ // event dropdown follows the product filter
+ const sel=$('f-ev');sel.textContent='';sel.appendChild(new Option(S.kind==='all'?'All events':'All '+KIND.find(k=>k[0]===S.kind)[1].toLowerCase(),''));
+ Object.entries(E).filter(([,e])=>S.kind==='all'||e.kind===S.kind).sort((a,b)=>b[1].date.localeCompare(a[1].date)).forEach(([id,e])=>sel.appendChild(new Option(e.short+' ('+fd(e.date,0,1)+')',id)));
+ sel.value=S.ev;
+ const [f,t]=range(),ok=(d,e)=>d>=f&&d<=t&&inK(e);
+ const sa=D.sales.filter(r=>ok(r[0],r[1])),ca=D.cancels.filter(r=>ok(r[0],r[1])),tk=D.tickets.filter(r=>ok(r[0],r[1]));
+ const net=r=>r[4]-r[5];
+ const st=sa.reduce((a,r)=>{a.n+=r[3];a.g+=net(r);a.f+=r[5];return a},{n:0,g:0,f:0});
+ const tt=tk.reduce((a,r)=>{a[r[5]]+=r[6];return a},[0,0]);
+ const ct=ca.reduce((a,r)=>{a.n+=r[3];a.v+=r[4];return a},{n:0,v:0});
+ const cu=D.customers.filter(([d])=>d>=f&&d<=t).reduce((a,[,n])=>a+n,0);
+ const T=$('tiles');T.textContent='';
+ tile(T,'Sales',usd(st.g),'+ '+usd(st.f)+' buyer fees');
+ tile(T,'Paid orders',num(st.n),st.n?'Average '+usd2(st.g/st.n):'');
+ tile(T,'Tickets issued',num(tt[0]+tt[1]),num(tt[1])+' paid · '+num(tt[0])+' free');
+ tile(T,'Free tickets',tt[0]+tt[1]?Math.round(100*tt[0]/(tt[0]+tt[1]))+'%':'–','Share of tickets issued');
+ tile(T,'Canceled orders',num(ct.n),ct.n?usd(ct.v)+' not kept':'');
+ tile(T,'New customers',num(cu),'All products');
+ const what=S.ev?E[S.ev].short:S.kind==='all'?'Ticketing':KIND.find(k=>k[0]===S.kind)[1],when=PRE.find(p=>p[0]===S.pre)[1].toLowerCase();
+ $('hl').textContent=`${what}: ${usd(st.g)} in sales and ${num(tt[0]+tt[1])} tickets, ${when}`;
+ const sd={},td={};sa.forEach(r=>{const x=sd[r[0]]||(sd[r[0]]=[0,0]);x[0]+=net(r);x[1]+=r[3]});tk.forEach(r=>{const x=td[r[0]]||(td[r[0]]=[0,0,0]);x[0]+=r[6];x[r[5]?1:2]+=r[6]});
+ chart($('c-sales'),series(f,t,d=>sd[d]?[sd[d][0],sd[d][1]]:[0]),['sale','sales'],'--bar',b=>' from '+num(b.x[0])+(b.x[0]===1?' order':' orders'),1);
+ chart($('c-tix'),series(f,t,d=>td[d]||[0]),['ticket','tickets'],'--bar2',b=>` (${num(b.x[0])} paid, ${num(b.x[1])} free)`);
+ const cd={};D.customers.forEach(([d,n])=>cd[d]=n);chart($('c-cust'),series(f,t,d=>[cd[d]||0]),['new customer','new customers'],'--bar');
+ // by event
+ const be={},g=(o,k,n)=>o[k]||(o[k]=Array(n).fill(0));
+ sa.forEach(r=>{const x=g(be,r[1],6);x[0]+=r[3];x[1]+=net(r);x[2]+=r[5]});tk.forEach(r=>{const x=g(be,r[1],6);x[r[5]?3:4]+=r[6]});ca.forEach(r=>{g(be,r[1],6)[5]+=r[3]});
+ const evR=Object.entries(be).sort((a,b)=>E[b[0]].date.localeCompare(E[a[0]].date)||b[1][1]-a[1][1]);
+ const sum=(R,i)=>R.reduce((a,[,x])=>a+x[i],0);
+ table('t-ev',['Event','Orders','Sales','Buyer fees','Paid tickets','Free tickets','Canceled'],evR.map(([id,x])=>[[E[id].short,fd(E[id].date,0,1)],num(x[0]),usd(x[1]),usd(x[2]),num(x[3]),num(x[4]),num(x[5])]),
+  ['Total',num(sum(evR,0)),usd(sum(evR,1)),usd(sum(evR,2)),num(sum(evR,3)),num(sum(evR,4)),num(sum(evR,5))],'Nothing sold in these dates');
+ // types and areas
+ const ty={},ar={};tk.forEach(r=>{const a=g(ty,r[3],3);a[r[5]?0:1]+=r[6];a[2]+=r[7];const b=g(ar,r[4]||'No seating area',2);b[r[5]?0:1]+=r[6]});
+ const tyR=Object.entries(ty).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1]));
+ table('t-type',['Ticket type','Paid','Free','Total','Value'],tyR.map(([k,x])=>[k,num(x[0]),num(x[1]),num(x[0]+x[1]),usd(x[2])]),['Total',num(sum(tyR,0)),num(sum(tyR,1)),num(sum(tyR,0)+sum(tyR,1)),usd(sum(tyR,2))],'No tickets in these dates',12);
+ const arR=Object.entries(ar).sort((a,b)=>(b[1][0]+b[1][1])-(a[1][0]+a[1][1]));
+ table('t-area',['Seating area','Paid','Free','Total'],arR.map(([k,x])=>[k,num(x[0]),num(x[1]),num(x[0]+x[1])]),['Total',num(sum(arR,0)),num(sum(arR,1)),num(sum(arR,0)+sum(arR,1))],'No tickets in these dates');
+ // channels
+ const ch={};sa.forEach(r=>{const x=g(ch,r[2],4);x[0]+=r[3];x[1]+=net(r)});tk.forEach(r=>{const x=g(ch,r[2],4);x[r[5]?2:3]+=r[6]});
+ const chR=Object.entries(ch).sort((a,b)=>b[1][1]-a[1][1]);
+ table('t-ch',['Channel','Paid orders','Sales','Paid tickets','Free tickets'],chR.map(([k,x])=>[D.channels[k]||k,num(x[0]),usd(x[1]),num(x[2]),num(x[3])]),['Total',num(sum(chR,0)),usd(sum(chR,1)),num(sum(chR,2)),num(sum(chR,3))],'Nothing in these dates');
+ // coupons, cities
+ const cp={};D.coupons.filter(r=>ok(r[0],r[1])).forEach(r=>{const x=g(cp,r[2],2);x[0]+=r[3];x[1]+=r[4]});
+ const cpR=Object.entries(cp).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]);
+ table('t-cp',['Code','Orders','Sales'],cpR.map(([k,x])=>[k,num(x[0]),usd(x[1])]),['Total',num(sum(cpR,0)),usd(sum(cpR,1))],'No coupons used in these dates',10);
+ const ci={};D.cities.filter(r=>ok(r[0],r[1])).forEach(r=>ci[r[2]]=(ci[r[2]]||0)+r[3]);
+ const ciR=Object.entries(ci).sort((a,b)=>b[1]-a[1]),ctot=ciR.reduce((a,x)=>a+x[1],0);
+ table('t-city',['Town','Paid orders','Share'],ciR.map(([k,n])=>[k,num(n),Math.round(100*n/ctot)+'%']),null,'No orders in these dates',10)}
+function start(d){D=d;first=[...D.sales,...D.tickets].reduce((m,r)=>r[0]<m?r[0]:m,today);$('app').hidden=false;
+ $('upd').textContent='Sales and tickets from vivenu (tickets.ftlutd.com). Updated '+new Date(D.updated).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+' Florida time.';
+ chips('f-pre',PRE,'pre');chips('f-kind',KIND,'kind');$('f-ev').onchange=e=>{S.ev=e.target.value;S.all={};render()};
+ render();let lw=innerWidth,rt;addEventListener('resize',()=>{if(innerWidth===lw)return;lw=innerWidth;clearTimeout(rt);rt=setTimeout(render,150)})}
+function un(b){return Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)})}
+function b64(a){return btoa(String.fromCharCode.apply(0,new Uint8Array(a)))}
+function each(f){[function(){return localStorage},function(){return sessionStorage}].forEach(function(g){try{f(g())}catch(e){}})}
+function saved(salt){var k='';each(function(s){var v=(s.getItem(KEY)||'').split('|');if(!k&&v[0]===salt)k=v[1]||''});return k}
+function forget(){each(function(s){s.removeItem(KEY)})}
+function derive(pw,e){return X.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){return X.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:un(e.salt),iterations:e.iter},k,512)}).then(b64)}
+function open_(k64,e){var k=un(k64),iv=un(e.iv),ct=un(e.ct),m=new Uint8Array(iv.length+ct.length);m.set(iv);m.set(ct,iv.length);
+ return X.importKey('raw',k.slice(32),{name:'HMAC',hash:'SHA-256'},false,['verify']).then(function(h){return X.verify('HMAC',h,un(e.mac),m)}).then(function(ok){if(!ok)throw 'wrong';return X.importKey('raw',k.slice(0,32),'AES-CBC',false,['decrypt'])}).then(function(a){return X.decrypt({name:'AES-CBC',iv:iv},a,ct)}).then(function(b){return JSON.parse(new TextDecoder().decode(b))})}
+function enter(d){$('gate').hidden=true;$('pw').value='';$('lock').hidden=false;$('lock').onclick=function(){forget();location.reload()};start(d)}
+function gate(e){$('upd').textContent='Enter the password to see the report.';$('gate').hidden=false;
+ function go(){var pw=$('pw').value.trim();if(!pw||$('go').disabled)return;$('go').disabled=true;$('go').textContent='Opening…';$('err').hidden=true;
+  derive(pw,e).then(function(k){return open_(k,e).then(function(d){forget();try{($('keep').checked?localStorage:sessionStorage).setItem(KEY,e.salt+'|'+k)}catch(x){}enter(d)})}).catch(function(x){if(x!=='wrong')console.error(x);$('err').textContent=x==='wrong'?'That password is not right. Try again.':'The report could not be opened in this browser.';$('err').hidden=false;$('pw').select()}).then(function(){$('go').disabled=false;$('go').textContent='Open report'})}
+ $('go').onclick=go;$('pw').onkeydown=function(v){if(v.key==='Enter'){v.preventDefault();go()}}}
+var KEY='ftl-ticket-key',X=window.crypto&&crypto.subtle;
+if(!X)$('upd').textContent='Open this page over https to see the report.';else fetch('data.enc.json'+'?t='+Math.floor(Date.now()/3e5),{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(e){var k=saved(e.salt);if(!k)return gate(e);return open_(k,e).then(enter,function(){forget();gate(e)})}).catch(function(e){console.error(e);$('upd').textContent='The report could not be loaded. Refresh the page in a minute.'});
+}
+</script>
+</body></html>

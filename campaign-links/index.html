@@ -98,6 +98,17 @@ main{padding-block:24px 60px}
 .d.ok{background:var(--mint)}.d.bad{background:var(--pink)}.d.redir{background:var(--amber)}
 .cp{flex:none;font:600 12px "Hanken Grotesk",sans-serif;border:1px solid var(--line);background:transparent;color:var(--soft);border-radius:6px;padding:3px 7px;cursor:pointer}
 .cp:hover{color:var(--ink);border-color:var(--soft)}
+.lk{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.lk:first-of-type{border-top:0}
+.lkc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.lkc h3{font-size:17px;margin:0;padding:12px 18px;background:color-mix(in srgb,var(--chip) 55%,transparent);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.lk b{font-size:15px;display:flex;align-items:center;gap:9px}
+.lk a{font-size:14px;color:light-dark(#005E84,#7fd8ff);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk .cp{font-size:14px;padding:9px 14px;min-width:84px;border-radius:9px;color:var(--ink)}
+.lk .cp.done{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.lk .pill{justify-self:end}
+.allbtn[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+@media(max-width:620px){.lk{grid-template-columns:minmax(0,1fr) auto}.lk b{grid-column:1}.lk a{grid-column:1;grid-row:2}.lk .cp,.lk .pill{grid-column:2;grid-row:1/3}}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin:0 0 18px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .empty{color:var(--soft);padding:30px 0;text-align:center}
@@ -116,6 +127,7 @@ footer{color:var(--soft);font-size:13px;padding-bottom:40px}
   <div class="tools">
     <input id="q" type="search" placeholder="Search campaigns, lists, workflows, IDs…" aria-label="Search">
     <div id="types" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <button class="allbtn" id="view" type="button" aria-pressed="false">Links to copy</button>
     <button class="allbtn" id="all" type="button">Open all</button>
   </div>
 </div></header>
@@ -129,7 +141,7 @@ footer{color:var(--soft);font-size:13px;padding-bottom:40px}
 <script>
 {
 const HS=45210805,LOC='yclxxS7PDfN2MuEopX1v';
-const FLAG='https://go.ftlflag.com/',UTD='https://go.ftlutd.com/',HOOPS='https://go.ftlhoops.com/';
+const FLAG='https://go.ftlflag.com/',UTD='https://go.ftlutd.com/',HOOPS='https://go.ftlhoops.com/',HOOPSITE='https://ftlhoops.com/';
 const PMF='https://app.playmetrics.com/signup?clubToken=';
 const TOK={hoops:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDI2MzM0NzV8NFhpNGxTQ3JaTTlXQ2ZsRUZKNXJDUDhuanRlRy9pblpGblZEdXdwaGd4MD0=',jrs:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDIyOTY2MjF8ZEZEenNOZXB1Y0VWb0l5S0tKYU96em5hZ1lOd0hCU1NkUU9lanQyL2tudz0=',margate:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDA3NDE5MzJ8NmQ5STZZVlhxVkZNa0FFRnpTcVJpSXFsTGdoYU0xL2NCR0t1VDhacHhUdz0=',flag:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDEyMzk2MDZ8TnBwZzdvMENSQmhoNVJpNW53bWZGM1hMdTNYOVFzYTU5dkNUazRRcW5Fdz0=',spring:'TG9naW4tQ2x1Yi52MS0xMDgzLTE3OTk0MjkwMzF8ZW5jeStPSHFYUG5wYm1DdFUweWJwekMyMGZNSEZwcGR6dnVzWWU1NXhobz0=',jr:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDA4MTQ1MDZ8MEcvWGhUa08rYU5qaUxHemlaM1VPdUZydkp0bHhGMDlmSkxOVFZKNXZJdz0=',fivev5:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDEyNjM5Mjl8dkV3Y0tqa3hXQVJaNzVsblU1SWI4VHdXT092Skhjb1ZnZGYxbHQzSnUxbz0=',tg:'TG9naW4tQ2x1Yi52MS0xMDgzLTE3OTk3MDY1Njd8QkFyR0lsMW1qTXhIajlwWjVEU2VFbFBaSnRLT3NHRFNpY0FaUHZxbi9OQT0=',idc:'TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDMwNjgwOTN8b1hIVTBySkhYdysyYmpsaGxpdDR3a0QyK2gvVVJtSFErY1ROeUp6dTZIUT0='};
 const pg=(dom,path,t,s)=>({t,u:dom+path,s,m:'/'+path});
@@ -229,7 +241,7 @@ const C=[
  ['Code',[code('flag-free-clinic-2026-12','ftl-flag')]]
  ]},
 {sp:'flag',name:'Youth Co-Ed Rec · Spring 2027',type:'Rec season',st:'live',when:'Feb 8 – Apr 15, 2027 · NSU Davie',
- issues:['The Meta ad URL <b>/flag-registration-spring-2027-ma</b> now redirects to <b>-ma-2</b>, not -ma-1 as the QA doc says. Check which page the ads should land on.','Dec 3: all channel pages run the new Show message flow (Hidden Form shows a message, the code redirects to step1); live check passed on -ma-2, -io, -web, -fl. In GHL, set each step&#39;s Hidden Form element action to none (it still says redirect to step1).','QA test step /flag-registration-spring-2027-fl-2-502002 is temporary: delete it and its test contacts when done.','HubSpot workflow 1921648227 "Assignment and Segments" from the QA doc no longer shows in HubSpot.'],
+ issues:['Dec 22: new age groups (5–7, 8–10, 11–13, high school) are in the new page code on ftl-flag, but the GHL steps -ma-2, -em, -io, -web, -fl and -step1 still load the old address (piotrsawosz-cpu). Swap each step&#39;s loader to show them.','The Meta ad URL <b>/flag-registration-spring-2027-ma</b> redirects to the old page <b>-ma-1</b> (checked Dec 22), not -ma-2. Check which page the ads should land on.','Dec 3: all channel pages run the new Show message flow (Hidden Form shows a message, the code redirects to step1); live check passed on -ma-2, -io, -web, -fl. In GHL, set each step&#39;s Hidden Form element action to none (it still says redirect to step1).','QA test step /flag-registration-spring-2027-fl-2-502002 is temporary: delete it and its test contacts when done.','HubSpot workflow 1921648227 "Assignment and Segments" from the QA doc no longer shows in HubSpot.'],
  g:[
  ['Funnel pages (go.ftlflag.com)',[pg(FLAG,'flag-registration-spring-2027-ma','Meta Ads (ad URL)','redir'),pg(FLAG,'flag-registration-spring-2027-ma-1','Meta Ads -ma-1','ok'),pg(FLAG,'flag-registration-spring-2027-ma-2','Meta Ads -ma-2 (redirect target)','ok'),pg(FLAG,'flag-registration-spring-2027-em','Email','ok'),pg(FLAG,'flag-registration-spring-2027-io','Instagram organic','ok'),pg(FLAG,'flag-registration-spring-2027-web','Website','ok'),pg(FLAG,'flag-registration-spring-2027-fl','Flyer QR','ok'),pg(FLAG,'flag-registration-spring-2027-fl-2-502002','QA test page (temporary)','ok'),fn('cL3mAYvSFfXW4usTWmrO','Rec Program Spring 2027 Registration')]],
  ['Thank-you page',[pg(FLAG,'flag-registration-spring-2027-step1','VSL / step 2 (form redirect)','ok')]],
@@ -421,6 +433,7 @@ const C=[
  issues:['No email, flyer or SMS pages (Piotr, Dec 22). The SMS short link and the D-5 email both go to the Organic page.','Meta ad turned on Dec 22, $20 a day until Jan 9, in the FTL UTD ad account.','PlayMetrics: only organic and website links so far. Meta, email, flyer and SMS use the organic link until they get their own.'],
  g:[
  ['Funnel pages (go.ftlhoops.com)',[pg(HOOPS,'basketball-free-clinic-2027-01-os','Organic Social','ok'),pg(HOOPS,'basketball-free-clinic-2027-01-ma','Meta Ads','ok'),pg(HOOPS,'basketball-free-clinic-2027-01-em','Email','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-fl','Flyer QR','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-web','Website','ok'),pg(HOOPS,'basketball-free-clinic-2027-01-sms','SMS','todo'),pg(HOOPS,'basketball-free-clinic-2027-01-thank-you','Thank-you','ok')]],
+ ['New website page (PostHog pilot, built Dec 22, not live yet)',[pg(HOOPSITE,'free-clinic/?ch=meta','New page: Meta Ads','draft'),pg(HOOPSITE,'free-clinic/?ch=organic','New page: Organic Social','draft'),pg(HOOPSITE,'free-clinic/?ch=website','New page: Website','draft'),pg(HOOPSITE,'free-clinic/?ch=sms','New page: SMS','draft')]],
  ['Short links & redirects',[pg(HOOPS,'hoops-clinic-jan27','Social / bio → -os','redir'),pg(HOOPS,'hoops-clinic-jan27-sms','SMS → -os','redir')]],
  ['PlayMetrics links',[pm('hoops',138167,1742,'Organic (also Meta, email, flyer, SMS for now)'),pm('hoops',138167,1743,'Website')]],
  ['HubSpot form',fm('3b892bb6-265e-4e7b-af37-b3662f59c51b','Basketball - Clinic - Free Clinic - Jan 2027 - Interest Form')],
@@ -456,7 +469,7 @@ const INFO={
 'Flag Winter Camp':{a:'Three-day winter break flag football camp: position-specific skill stations and activities, then a scrimmage for every age group, every day.',r:[['Dates','Mon–Wed, Dec 28–30, 2026 · registration closes Dec 29'],['Time','Full day 9:00 AM–5:00 PM · half day 9:00 AM–1:00 PM'],['Location','AutoNation Field, 7601 SW 39th St, Davie, FL 33328'],['Ages','Boys and girls 5–18, split into age groups'],['Price','Full day $75/day or $199 for all 3 days · Half day $55/day or $149 for all 3 days'],['Coaches','FTL Flag staff, NFL alumni and pro flag players']]},
 'Free Basketball Clinic Jan 10':{a:'Free two-hour basketball clinic: skills work in age and skill-level groups, then scrimmages.',r:[['Date','Sun, Jan 10, 2027'],['Time','1:00–3:00 PM · arrive 15 minutes early'],['Location','Mayer Gymnasium (Building 10), Broward College Central Campus, 3501 SW Davie Road, Davie, FL 33314'],['Ages','Boys and girls 7–14, all levels'],['Price','Free · registration on PlayMetrics'],['Coaches','FTL Hoops staff and Nova Southeastern University players'],['Bring','Basketball shoes and attire, your own ball, water']]},
 'Free Clinic Dec 29':{r:[['Date','Tue, Dec 29, 2026'],['Price','Free'],['Still to set','Time, location, ages']]},
-'Youth Co-Ed Rec · Spring 2027':{a:'Fast, non-contact flag football for every kid: one practice and one game a week, February to April.',r:[['Season','Feb 8 – Apr 15, 2027 · registration closes Feb 4'],['Schedule','Mon & Thu, 6:30–8:00 PM'],['Location','Goodwin Field, NSU, 3551 College Ave, Davie, FL'],['Ages','5–18, boys and girls play together'],['Format','5v5 and 7v7'],['Price','$349 per player · early bird $299 until Jan 8, 2027'],['Included','10 games plus a weekly practice, paid pro coaches, reversible jersey and flag belt, team placement by age']]},
+'Youth Co-Ed Rec · Spring 2027':{a:'Fast, non-contact flag football for every kid: one practice and one game a week, February to April.',r:[['Season','Feb 8 – Apr 15, 2027 · registration closes Feb 4'],['Schedule','Mon & Thu, 6:30–8:00 PM'],['Location','Goodwin Field, NSU, 3551 College Ave, Davie, FL'],['Ages','5–18, boys and girls play together · groups: 5–7, 8–10, 11–13, high school'],['Format','5v5 and 7v7'],['Price','$349 per player · early bird $299 until Jan 8, 2027'],['Included','10 games plus a weekly practice, paid pro coaches, reversible jersey and flag belt, team placement by age']]},
 'Rank Up National Tournament':{a:'Partner tournament run by Rank Up. FTL promotes it.',r:[['Dates','Dec 4–6, 2026'],['Format','Tackle football (11v11 or 8v8 still to confirm)'],['Entry fee','$200 per team on SquadUp']]},
 'Turkey Day Invitational (Gobbler)':{a:'Thanksgiving morning adult men’s 7v7: play your games, then home for dinner.',r:[['Date','Thu, Nov 26, 2026'],['Location','Goodwin Field, 3551 College Ave, Davie, FL 33314'],['Division','Men’s 18+ · 7v7'],['Entry fee','$300 per team (SquadUp)'],['Games','2 × 20 min, running clock']]},
 'Juniors Rec Academy · Winter 2026–27':{a:'Fun, team-first recreational soccer: two one-hour sessions a week, with games.',r:[['Season','Dec 14, 2026 – Mar 5, 2027 · registration closes Fri, Dec 11'],['Schedule','Mon & Fri, 6:30–7:30 PM'],['Location','Goodwin Field, NSU, 6880 Mary McCahill Dr, Davie, FL 33314'],['Ages','4–12, boys and girls, beginners welcome'],['Price','$199 per player, full season'],['Coaches','Professional coaches and the club’s pro players']]},
@@ -481,7 +494,7 @@ SPORTS.slice().reverse().forEach(([k])=>{const rows=PML.filter(r=>spOf(r[2])===k
 const TYPES=['All','Clinic','Camp','Rec season','Tournament','Event','Evergreen'];
 const STL={live:'Live',setup:'In setup',ended:'Ended',paused:'Paused',evergreen:'Always on'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let type='All',q='';
+let type='All',q='',view=location.hash==='#links'?'links':'cards';
 
 const allLinks=C.flatMap(c=>c.g.flatMap(g=>g[1].filter(l=>l.u)));
 const issues=C.reduce((n,c)=>n+(c.issues||[]).length,0);
@@ -505,21 +518,32 @@ const campHtml=c=>{const ni=(c.issues||[]).length;
  <div class="tabs" role="tablist">${tabs.map((t,i)=>`<button type="button" class="tab" role="tab" data-i="${i}" aria-selected="${i===0}" style="--c:${t.c}">${esc(t.k)}${t.n?`<small>${esc(t.n)}</small>`:''}</button>`).join('')}</div>
  ${tabs.map((t,i)=>`<div class="panel" data-i="${i}" ${i?'hidden':''}>${t.html}</div>`).join('')}
 </details>`};
+// "Links to copy": only what goes into ads, bios, texts and emails. Built from the same list as the cards, so nothing is kept twice.
+const SHARE=/page|redirect|short|playmetrics links|^registration/i,HIDE={bad:1,todo:1};
+const shareRows=c=>c.g.filter(g=>SHARE.test(g[0])&&!/^registered|code|loader|facebook page/i.test(g[0])).flatMap(g=>g[1].filter(l=>l.u&&!HIDE[l.s]).map(l=>({...l,t:/playmetrics/i.test(g[0])?'PlayMetrics: '+l.t:l.t}))).filter(l=>!/app\.gohighlevel|app\.hubspot|github\.com/.test(l.u));
+const linksHtml=c=>{let rows=shareRows(c);if(q&&!c.name.toLowerCase().includes(q)){const hit=rows.filter(l=>(l.t+l.u).toLowerCase().includes(q));if(hit.length)rows=hit}
+ return rows.length?`<div class="lkc"><h3>${esc(c.name)}<span class="pill st-${c.st}">${STL[c.st]}</span></h3>${rows.map(l=>`<div class="lk"><b><i class="d ${l.s||''}"></i><span>${esc(l.t)}</span></b><a href="${esc(l.u)}" title="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.u.replace(/^https:\/\//,''))}</a>${l.s==='draft'?'<span class="pill st-setup">Draft, not live</span>':`<button class="cp" type="button" data-u="${esc(l.u)}">Copy</button>`}</div>`).join('')}</div>`:''};
 const match=c=>(type==='All'||c.type===type)&&(!q||JSON.stringify(c).toLowerCase().includes(q));
 
 function render(){
  const vis=C.filter(match);
  document.getElementById('sports').innerHTML=SPORTS.map(([k,n])=>`<a href="#${k}"><i style="background:${SPC[k]}"></i>${n}<small>${vis.filter(c=>c.sp===k).length}</small></a>`).join('');
- const html=SPORTS.map(([k,n])=>{const cs=vis.filter(c=>c.sp===k);if(!cs.length)return'';
-  return `<section class="sport" id="${k}" style="--sp:${SPC[k]}"><h2>${n}<span>${cs.length} ${cs.length===1?'card':'cards'}</span></h2>${cs.map(campHtml).join('')}</section>`}).join('');
+ const html=SPORTS.map(([k,n])=>{const cs=vis.filter(c=>c.sp===k&&(view==='cards'||shareRows(c).length));if(!cs.length)return'';
+  return `<section class="sport" id="${k}" style="--sp:${SPC[k]}"><h2>${n}<span>${cs.length} ${cs.length===1?'card':'cards'}</span></h2>${cs.map(view==='links'?linksHtml:campHtml).join('')}</section>`}).join('');
  document.getElementById('out').innerHTML=html||'<p class="empty">Nothing matches that search.</p>';
 }
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 document.getElementById('types').addEventListener('click',e=>{const b=e.target.closest('.tf');if(!b)return;type=b.dataset.t;document.querySelectorAll('.tf').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
 document.getElementById('out').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const d=b.closest('details');d.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===b));d.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i)});
 document.getElementById('out').addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.camp'))return;d.open?OPEN.add(d.dataset.n):OPEN.delete(d.dataset.n)},true);
+const vb=document.getElementById('view');
+const setView=v=>{view=v;vb.setAttribute('aria-pressed',v==='links');document.getElementById('all').hidden=v==='links';render()};
+vb.addEventListener('click',()=>setView(view==='links'?'cards':'links'));
+document.getElementById('out').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;const u=b.dataset.u;
+ try{await navigator.clipboard.writeText(u)}catch(x){const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+ b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent='Copy';b.classList.remove('done')},1500)});
 document.getElementById('all').addEventListener('click',e=>{const ds=[...document.querySelectorAll('details.camp')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Close all':'Open all'});
-render();
+setView(view);
 }
 </script>
 

@@ -10,6 +10,7 @@
     if (o) { slug = o[1].toLowerCase(); ch = o[2].toLowerCase(); }
     else {
       var p = String(path).toLowerCase().replace(/\/+$/, '').split('/').pop();
+      p = p.replace(/-(thank-you|[a-z]+)(?:-\d+)+$/, '-$1');  /* GHL page path: <step path>-1, or -1-8499 after a conflict */
       var m = /^([a-z0-9-]+)-(thank-you|[a-z]+)$/.exec(p);
       if (!m) return null;
       slug = m[1]; ch = m[2] === 'thank-you' ? 'thank-you' : SUFFIX[m[2]];

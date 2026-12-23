@@ -170,6 +170,19 @@ function datesTab(C){var P=$('r-dash'),l=0,all={};C.forEach(function(c){l+=sum(c
 function regList(C){var P=$('r-dash'),T=$('r-tiles'),x=sales(C).t,pv=!!D.regWho,Q=pickRows(D.regRows,D.regWho,C);
  tile(T,['Registrations',num(x[0]),num(x[1])+' families']);tile(T,['Revenue',money(x[2]),'Paid, minus refunds']);tile(T,['Still owed',money(x[3])]);
  longTable(P,'All registrations',['Registered'].concat(pv?['Player','Parent']:[],['Campaign','Package','Paid','Still owed','Status','Lead source','UTM campaign']),Q.map(function(q){var r=q.r;return[fd(r[1])].concat(pv?q.w:[],[q.c.name,r[2],q.c.free?'Free':money2(r[3]),r[4]?money2(r[4]):'–',r[5]?'Canceled':'Registered',SRC[r[6]],r[7]])}),[0],'Newest first. Canceled ones are listed but not counted in the totals.'+(pv?'':' Names are left out here. They are in PlayMetrics.'))}
+// leads carry Meta's {{placement}} (Facebook_Mobile_Feed), spend carries the same place as "Facebook Feed" (pull.py PLACE)
+function placeName(u){if(!u||u.indexOf('{')>=0)return '';return u.replace(/_/g,' ').replace(/ (Mobile|Desktop) /,' ').replace(/^(Facebook|Instagram)( Mobile| Desktop)? (Feed|Reels|Stories)$/,'$1 $3').replace('Instream','In-stream').trim()}
+function placeTable(P,C){var G={},by={},none=0,off=[];C.forEach(function(c){by[c.id]=[0,0]});
+ var Q=pickRows(D.leadRows,null,C).filter(function(q){return q.r[2]==='meta'});Q.forEach(function(q){by[q.r[0]][placeName(q.r[9])?0:1]++});
+ // a campaign counts here once at least 80% of its ad leads carry a placement; otherwise its spend would make every lead look too expensive
+ var ok=C.filter(function(c){var b=by[c.id],s=sum(c)[3];if(!b[0]&&!b[1]&&!s)return false;var y=tracked(c,'leads')&&b[0]>=4*b[1]&&b[0]>0;if(!y)off.push(c.name);return y});if(!ok.length)return;
+ function g(n){return G[n]||(G[n]={sp:0,im:0,cl:0,l:0,t:0,y:0})}
+ ok.forEach(function(c){each_(c.places,function(v){for(var n in v){var x=g(n);x.sp+=v[n][0];x.im+=v[n][1];x.cl+=v[n][2]}})});
+ Q.forEach(function(q){if(ok.indexOf(q.c)<0)return;var n=placeName(q.r[9]);if(!n){none++;return}var x=g(n);x.l++;if(both(q.c)){x.t++;x.y+=q.r[10]}});
+ var T={sp:0,im:0,cl:0,l:0,t:0,y:0},K=Object.keys(G).filter(function(n){return G[n].l||G[n].sp>=1}).sort(function(a,b){return G[b].l-G[a].l||G[b].sp-G[a].sp});for(var n in G)for(var k in T)T[k]+=G[n][k];
+ function row(n,x){return[n,money(x.sp),x.cl?money2(x.sp/x.cl):'–',num(x.l),T.l?pct(x.l,T.l):'–',cost(x.sp,x.l),x.t?num(x.y):'–',x.t?pct(x.y,x.t):'–']}
+ table(P,'Ad results by placement',['Placement','Spend','CPC','Ad leads','Share of leads','CPL','Registered','Conversion'],K.map(function(n){return row(n,G[n])}),row('Total',T),
+  'Where the person saw the ad. Leads come from the placement tag on the ad link, spend from Meta.'+(none?' '+num(none)+' ad leads here had no placement tag.':'')+(off.length?' Left out, because most of their ad leads in these dates have no placement tag: '+off.join(', ')+'.':''))}
 function adsTab(C){
  var P=$('r-dash'),T=$('r-tiles'),a=adn(C);
  [['Ad spend',money(a.sp)],['CPM',a.im?money2(1000*a.sp/a.im):'–',num(a.im)+' ad views'],['CTR',a.im?(100*a.cl/a.im).toFixed(2)+'%':'–',num(a.cl)+' link clicks'],['CPC',a.cl?money2(a.sp/a.cl):'–','Per link click'],['CPL',cost(a.lsp,a.l),num(a.l)+' ad leads'],['Cost per ad registration',cost(a.rsp,a.reg),num(a.reg)+' families'],['ROAS from ad leads',xr(a.rev,a.rosp),a.rosp?money(a.rev)+' from '+money(a.rosp)+' spent':'No paid program with ads']].forEach(function(x){tile(T,x)});
@@ -178,6 +191,7 @@ function adsTab(C){
  function row(n,a,c){return[n,money(a.sp),a.im?money2(1000*a.sp/a.im):'–',a.im?(100*a.cl/a.im).toFixed(2)+'%':'–',a.cl?money2(a.sp/a.cl):'–',!c||tracked(c,'leads')?num(a.l):'–',cost(a.lsp,a.l),!c||both(c)?num(a.reg):'–',cost(a.rsp,a.reg),!c||paidProg(c)?money(a.rev):c.free?'Free':'–',xr(a.rev,a.rosp),xr(a.all,a.rosp)]}
  table(P,'Ad results by campaign',['Campaign','Spend','CPM','CTR','CPC','Ad leads','CPL','Ad registrations','Cost per ad registration','Ad revenue','ROAS','Blended ROAS'],R.map(function(r){return row(r.c.name,r.a,r.c)}),C.length>1?row('Total',a):null,
   'Ad registrations are families whose UTMs show they came from a Meta ad. ROAS uses only their payments. Blended ROAS uses everything the program earned, whatever brought the family in, so it flatters the ads.');
+ placeTable(P,C);
  table(P,'From ad view to registration',['Step','Count','From the step before'],(function(){var F=C.filter(both),z=adn(F),q=[['Ad views',z.im],['Link clicks',z.cl],['Page views',z.pv],['Ad leads',z.l],['Families registered',z.reg]];return q.map(function(x,i){return[x[0],num(x[1]),i?(q[i-1][1]?(100*x[1]/q[i-1][1]).toFixed(1)+'%':'–'):'–']})})(),null,'Only campaigns where leads and registrations are both tracked.')}
 // ---- every PlayMetrics program. day row = [registrations, canceled]
 function pSum(p){var r=[0,0];each_(p.days,function(v){r[0]+=v[0];r[1]+=v[1]});return r}

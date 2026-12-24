@@ -302,11 +302,17 @@ const C=[
  ['Google Sheets leads tab',sh(SOCSH,1366142738,'Juniors Winter - Interest Form','Lead Soccer Youth')],
  ['Hosted code',[code('juniors-winter-interest','ftl-soccer-youth')]]
  ]},
-{sp:'soccer',name:'Girls Soccer Media Day',type:'Event',st:'setup',when:'Sat Feb 6, 2027 · girls in the Academy and Soccer Youth',
- note:'Page drafted Dec 24. No form: every button goes straight to PlayMetrics (program 139151, Media Package). Sections: three photo sets, studio, what she gets, how to register (same format as volleyball Media Day).',
- issues:['Time and place are missing (price: $170 per athlete).','Page is a draft: not on GitHub or in GHL yet.','PlayMetrics link has no attribution id, so sign-ups are not split by channel there.'],
+{sp:'soccer',name:'Girls Soccer Media Day',type:'Event',st:'live',when:'Sat Feb 6, 2027 · girls in the Academy and Soccer Youth',
+ note:'Live Dec 24. One page, ?ch= per channel. Interest form (parent name, email, phone), then the thank-you page sends the family to PlayMetrics (program 139151, Media Package, $170). Email visitors skip the form. Page → GHL relay → Lead Soccer sheet + HubSpot form. Moves to ftlsoccer.com/media-day/ once that domain works; the short links stay the same.',
+ issues:['Time and studio address are missing (price: $170 per athlete).','HubSpot Lead Flow and Welcome are built OFF, and the 6 emails are drafts: Piotr approves the copy, publishes the emails, then the flows go on.','PlayMetrics link has no attribution id, so sign-ups are not split by channel there.'],
  g:[
+ ['Pages',[lnk('Social short link','https://go.ftlutd.com/media-day','go.ftlutd.com/media-day','ok'),lnk('SMS short link','https://go.ftlutd.com/media-day-sms','go.ftlutd.com/media-day-sms','ok'),lnk('SMS reminder link, straight to PlayMetrics','https://go.ftlutd.com/media-day-pm','go.ftlutd.com/media-day-pm','ok'),lnk('Meta Ads','https://ftlutd-marketing.github.io/ftl-soccer-youth/media-day/?ch=meta','?ch=meta','ok'),lnk('Email (no form)','https://ftlutd-marketing.github.io/ftl-soccer-youth/media-day/?ch=email','?ch=email','ok'),lnk('Flyer QR','https://ftlutd-marketing.github.io/ftl-soccer-youth/media-day/?ch=flyer','?ch=flyer','ok'),lnk('Website','https://ftlutd-marketing.github.io/ftl-soccer-youth/media-day/?ch=website','?ch=website','ok')]],
  ['PlayMetrics link',[pm('idc',139151,0,'Media Day signup')]],
+ ['HubSpot form',fm('7ffd8ddc-8cde-44df-86da-d6edf6949b26','Soccer Youth - Event - Girls Media Day - Feb 2027 - Interest Form')],
+ ['HubSpot segments',[ls(3524,'Girls Media Day - Leads'),ls(3525,'Girls Media Day - Registered'),ls(3526,'Girls Media Day - Promo Audience'),sup]],
+ ['Workflows',[gwf('ac13f325-cc7c-4e6a-bfa4-485118ec5aaf','Soccer Youth - Event - Girls Media Day - Feb 2027 - Interest Form'),wf(1960928031,'Soccer Youth - Event - Girls Media Day - Feb 2027 - Lead Flow',0),wf(1960929058,'Soccer Youth - Event - Girls Media Day - Feb 2027 - Welcome',0)]],
+ ['Emails (HubSpot drafts)',[em(231372703384,'C1 - Confirmation'),em(231376286270,'F1 - Three sets (+2 days)'),em(231376286273,'F2 - What is included (+5 days)'),em(231376558141,'F3 - One week before'),em(231372703388,'F4 - Two days before'),em(231376558145,'W1 - Registered')]],
+ ['Google Sheets leads tab',sh('10aFb8F2cjvSrF-9gz6M2UZoq-46k3DanYJuGoxBeiLY',1787809137,'Event - Girls Media Day - Feb 2027','Lead Soccer')],
  ['Instagram',[lnk('Teaser post, Dec 23 (@ftlutdacademy)','https://www.instagram.com/p/DhS6XQOhNlj/','instagram.com'),lnk('Volleyball Media Day carousel, Dec 23 (reference)','https://www.instagram.com/p/DhTH6-eDh22/','instagram.com'),lnk('Volleyball Media Day reel, Dec 14 (reference)','https://www.instagram.com/p/Dg743OtTXMj/','instagram.com')]]
  ]},
 {sp:'soccer',name:'Free Player ID Clinics',type:'Clinic',st:'setup',when:'Wed Dec 30 · Jan 5, 6, 12, 13 · AutoNation Field (boys) + Dolphin Field (girls in Jan), Davie',

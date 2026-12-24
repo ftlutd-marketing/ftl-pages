@@ -302,6 +302,13 @@ const C=[
  ['Google Sheets leads tab',sh(SOCSH,1366142738,'Juniors Winter - Interest Form','Lead Soccer Youth')],
  ['Hosted code',[code('juniors-winter-interest','ftl-soccer-youth')]]
  ]},
+{sp:'soccer',name:'Girls Soccer Media Day',type:'Event',st:'setup',when:'Sat Feb 6, 2027 · girls in the Academy and Soccer Youth',
+ note:'Page drafted Dec 24. No form: every button goes straight to PlayMetrics (program 139151, Media Package).',
+ issues:['Time, place and price are missing.','Page is a draft: not on GitHub or in GHL yet.','PlayMetrics link has no attribution id, so sign-ups are not split by channel there.'],
+ g:[
+ ['PlayMetrics link',[pm('idc',139151,0,'Media Day signup')]],
+ ['Instagram',[lnk('Teaser post, Dec 23 (@ftlutdacademy)','https://www.instagram.com/p/DhS6XQOhNlj/','instagram.com')]]
+ ]},
 {sp:'soccer',name:'Free Player ID Clinics',type:'Clinic',st:'setup',when:'Wed Dec 30 · Jan 5, 6, 12, 13 · AutoNation Field (boys) + Dolphin Field (girls in Jan), Davie',
  note:'Built Dec 21. Free, U8–U18, all levels (no current ECNL / ECNL RL players). Form first, then the thank-you page sends each family to the PlayMetrics program for the night they picked (free). Form: parent name, email, phone, zip + player name, age, gender, night. Page → GHL relay → Lead Soccer sheet + HubSpot form (clinic_date, athlete_name, athlete_age, childs_gender).',
  issues:['Build the GHL funnel (7 steps) from GHL-HANDOFF.md. Pages return 404 until then.','GHL relay is a draft: open the trigger → Fetch sample request → Save trigger, then publish.','Lead flow built OFF (workflow 1958694162): one branch per night. The 30 emails are published (Dec 21). Turn the workflow on once the GHL relay is live.','Field photos for AutoNation Field and Dolphin Field: removed (were wrong), waiting on the right ones.'],

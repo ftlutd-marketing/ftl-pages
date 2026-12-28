@@ -156,8 +156,7 @@
     else if (a && own && own.site && /^https:\/\/go\.ftl[a-z]+\.com\//i.test(a.href)) send('landing_page_clicked', true, { to: a.hostname + a.pathname });
   }, true);
 
-  var s = document.createElement('script'); s.async = true; s.src = LIB;
-  s.onload = function () {
+  function start() {
     try {
       window.posthog.init(KEY, {
         api_host: HOST, persistence: 'localStorage', person_profiles: 'identified_only',
@@ -170,6 +169,9 @@
       ph = window.posthog;
       queue.splice(0).forEach(function (q) { ph.capture(q[0], q[1], { send_instantly: true }); });
     } catch (x) {}
-  };
+  }
+  // ftlutd.com: the page itself holds the library tag, labelled for the cookie notice. Wait for it, and for consent.
+  if (own && own.ready) { var n = 0; (function wait() { if (own.ready()) start(); else if (++n < 120) setTimeout(wait, 250); })(); return; }
+  var s = document.createElement('script'); s.async = true; s.src = LIB; s.onload = start;
   document.head.appendChild(s);
 })();

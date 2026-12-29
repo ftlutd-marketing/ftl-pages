@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FTL UTD link builder</title>
+<meta name="claude:search" content="A simple UTM link builder for FTL UTD pages, also called a campaign URL builder or tracking link generator. Choose what is being promoted from one dropdown list, tap where the link will be shared, and copy the finished tracking link. Typing is only possible after pressing Edit by hand. One short page in white, navy and mint.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#001434);--ink:light-dark(#001434,#f1f5fa);--soft:light-dark(#475467,#b3c0d3);--panel:light-dark(#e2f7f1,#0a2650);--line:light-dark(#8190a5,#6b7f9e);--pick:light-dark(#001434,#00c999);--pickt:light-dark(#fff,#001434);--red:light-dark(#b42318,#ff9b90)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+main,.in{max-width:680px;margin:auto;padding:0 20px}
+main::before{content:"";display:block;width:56px;height:20px;background:#00c999}
+h1{font-size:clamp(32px,7vw,44px);font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:24px 0 0}
+fieldset{margin:0;padding:0;border:0}.step{margin-top:26px}
+label,legend{display:block;font-weight:600;font-size:18px;padding:0}
+select,input{display:block;width:100%;min-height:54px;margin-top:8px;padding:12px 14px;font:18px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background-color:var(--bg);border:1px solid var(--line);border-radius:6px}
+select{appearance:none;padding-right:44px;text-overflow:ellipsis;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:8px 8px;background-position:right 24px center,right 16px center;background-repeat:no-repeat}
+option,optgroup{background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid #00a87f;outline-offset:2px}
+button{font:500 16px Inter,system-ui,sans-serif;min-height:46px;padding:8px 15px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:var(--pickt)}
+.g{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;margin-top:12px}
+.g>span{color:var(--soft);padding-top:10px;font-size:16px}.g div{display:flex;flex-wrap:wrap;gap:8px}
+#edit{margin-top:26px;border:0;padding:8px 0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+#hand p,.hint{color:var(--soft);font-size:15px;margin:6px 0 0}#hand label{font-size:16px;margin-top:16px}
+.out{background:var(--panel);margin-top:20px;padding:16px 0 max(16px,env(safe-area-inset-bottom))}
+@media(min-height:600px){.out{position:sticky;bottom:0}}
+#link{font-size:16px;line-height:1.4;overflow-wrap:anywhere;margin:0 0 12px;max-height:30vh;overflow-y:auto}#link.on{user-select:all}
+#copy{width:100%;min-height:54px;font-size:18px;font-weight:600;background:var(--pick);color:var(--pickt);border-color:var(--pick)}
+#copy:disabled{opacity:.4;cursor:default}#warn{color:var(--red);font-size:15px;margin:0 0 10px}
+</style></head><body>
+<main><h1>FTL UTD link builder</h1>
+<div id="auto">
+<div class="step"><label for="page">1. What are you promoting?</label><select id="page"></select></div>
+<fieldset class="step"><legend>2. Where will you share it?</legend><div id="picks"></div></fieldset>
+</div>
+<div id="hand" class="step" hidden><h2 style="font-size:22px;margin:0">Edit by hand</h2><p>Only change these if the lists don't have what you need.</p>
+<label for="h_url">Page address</label><input id="h_url" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false">
+<label for="h_source">Source</label><input id="h_source" autocapitalize="off" autocomplete="off">
+<label for="h_medium">Medium</label><input id="h_medium" autocapitalize="off" autocomplete="off">
+<label for="h_campaign">Campaign</label><input id="h_campaign" autocapitalize="off" autocomplete="off">
+<label for="h_content">Content (optional)</label><input id="h_content" autocapitalize="off" autocomplete="off"></div>
+<button id="edit"></button></main>
+<div class="out"><div class="in"><p id="warn" role="status" hidden></p><p id="link" aria-live="polite"></p><button id="copy">Copy link</button></div></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ===== DATA: edit here to add a page or campaign. Every page was opened and checked on Dec 29, 2026. =====
+   Campaigns: [value in the link, name in the list, sport, last day (hides itself the day after)] */
+const SPORT={flag:'Flag football',soccer:'Youth soccer',vb:'Volleyball',hoops:'Basketball',pro:'Pro soccer and tickets',club:'Club'};
+const CAMPAIGNS=[
+['flag-spring-2027','Flag Spring Season 2027','flag','2027-04-15'],
+['flag-winter-camp-2026-12','Flag Winter Camp, Dec 28–30','flag','2026-12-30'],
+['flag-free-clinic-2027-01','Flag Free Clinic, Jan 9','flag','2027-01-09'],
+['juniors-rec-winter-2027','Soccer Rec Winter 2026–27','soccer','2027-03-05'],
+['juniors-winter-interest','Juniors Winter Trial Session','soccer','2027-03-05'],
+['soccer-youth-id-clinics-2026-12','Free Player ID Clinics, Dec 30 – Jan 13','soccer','2027-01-13'],
+['soccer-winter-camps-2026','Soccer Winter Camps','soccer','2027-01-08'],
+['soccer-youth-media-day-2027-02','Girls Soccer Media Day, Feb 6','soccer','2027-02-06'],
+['soccer-youth-colosseum-5v5-2027','Colosseum 5v5 Series 2027','soccer','2027-07-24'],
+['basketball-free-clinic-2027-01','Free Basketball Clinic, Jan 10','hoops','2027-01-10'],
+['basketball-academy-free-session','Hoops Academy Free Session','hoops'],
+['hoops-seasonal-league','Hoops Seasonal League','hoops'],
+['volleyball-beach-interest','Beach Volleyball','vb'],
+['volleyball-beach-winter-camp','Beach Winter Camp','vb','2027-01-08'],
+['volleyball-next-level-clinic-2027','Next Level Clinic 2027','vb'],
+['volleyball-private-evaluations','Private Evaluations','vb'],
+['volleyball-grass-tournament','Grass Tournament','vb'],
+['founders-deposit','1893 Founders Club Deposit','pro'],
+['founders-club-events-2027','1893 Founders Club Membership','pro'],
+['mens-open-tryouts-2027-01','Men\'s Open Tryouts, Jan 6–7','pro','2027-01-07'],
+['soccer-pro-ticket-interest','2027 Ticket Interest','pro'],
+['soccer-pro-newsletter','Newsletter Sign-up','pro']];
+/* The one dropdown: [id, name, sport, address, its campaign, has, 'stay']. With a campaign, the list shows the campaign's name;
+   without one the link gets utm_campaign=general. 'stay' = when the campaign ends, keep the page as a general one.
+   has = the channel versions that exist:
+   'ma os ...' = GHL pages ending in -ma, -os ...; '?ch' = website page with ?ch=; nothing = one address for all. */
+const G='https://go.',F='https://ftlflag.com/',H='https://ftlhoops.com/',V='https://ftlutdvolleyball.com/',W='https://www.ftlutd.com/',A='https://ftlsocceracademy.com/';
+const PAGES=[
+['f1','Spring Season 2027 registration','flag',G+'ftlflag.com/flag-registration-spring-2027','flag-spring-2027','ma io em fl web'],
+['f2','Winter Camp registration','flag',G+'ftlflag.com/flag-winter-camp-2026-12','flag-winter-camp-2026-12','ma os em fl web'],
+['f3','Flag website: home','flag',F],['f4','Flag website: rec leagues','flag',F+'recreational-leagues/'],['f5','Flag website: competitive leagues','flag',F+'competitive-leagues/'],['f6','Flag website: camps','flag',F+'camps/'],['f7','Flag website: clinics','flag',F+'clinics/'],['f8','Flag website: tournaments','flag',F+'tournaments/'],['f9','Flag website: new to flag','flag',F+'new-to-flag/'],['f10','Flag website: calendar','flag',F+'calendar/'],['f11','Flag website: contact','flag',F+'contact/'],
+['s1','Soccer Rec Winter registration','soccer',G+'ftlutd.com/juniors-rec-winter-2027','juniors-rec-winter-2027','ma os fl web'],
+['s2','Juniors Winter trial session','soccer',G+'ftlutd.com/juniors-winter-interest','juniors-winter-interest'],
+['s3','Free Player ID Clinics','soccer',G+'ftlutd.com/soccer-youth-id-clinics-2026-12','soccer-youth-id-clinics-2026-12','ma os em fl web sms'],
+['s4','Girls Soccer Media Day','soccer',A+'media-day/','soccer-youth-media-day-2027-02','?ch'],
+['s5','Colosseum 5v5 Series','soccer',A+'colosseum-5v5/','soccer-youth-colosseum-5v5-2027','?ch'],
+['s6','Seasonal camps','soccer',W+'youth/seasonal-camps/','soccer-winter-camps-2026','','stay'],['s7','Juniors Rec Academy','soccer',W+'juniors-rec-academy/'],['s8','Youth Academy','soccer',W+'youth-academy/'],['s9','Youth tryouts','soccer',W+'youth/tryouts-2/'],['s10','Youth futsal','soccer',W+'youth/futsal/'],['s11','FTL Cup','soccer',W+'youth/ftl-cup/'],['s12','Academy School','soccer',W+'youth-academy-school-info/'],
+['v1','Volleyball website: home','vb',V],['v2','Beach volleyball','vb',V+'beach-volleyball/','volleyball-beach-interest'],['v3','Volleyball tryouts','vb',V+'tryout/'],['v4','Volleyball training','vb',V+'training/'],['v5','Volleyball winter camp','vb',V+'winter-camp/'],['v6','Volleyball open gym','vb',V+'open-gym/'],['v7','Volleyball after-school program','vb',V+'after-school-program/'],['v8','Volleyball: join us','vb',V+'join-us/'],['v9','Volleyball website: contact','vb',V+'contact/'],
+['h1','Free Clinic Jan 10 registration','hoops',G+'ftlhoops.com/basketball-free-clinic-2027-01','basketball-free-clinic-2027-01','ma os web'],
+['h2','Hoops website: home','hoops',H],['h3','Hoops academy training','hoops',H+'academy-training/','basketball-academy-free-session'],['h4','Hoops rec leagues','hoops',H+'recreational-leagues/','hoops-seasonal-league'],['h5','Hoops one-on-one training','hoops',H+'one-on-one/'],['h6','Hoops events','hoops',H+'events/'],['h7','Hoops website: contact','hoops',H+'contact/'],
+['p1','Founders Club deposit','pro','https://tickets.ftlutd.com/events/mens-founding-member-deposit-u2abfb','founders-deposit'],['p2','Founders Club membership','pro',G+'ftlutd.com/founders-club','founders-club-events-2027'],['p3','Men\'s Open Tryouts','pro',W+'mens/open-tryouts/','mens-open-tryouts-2027-01'],['p4','Ticket interest form','pro',W+'ticket-interest/','soccer-pro-ticket-interest'],['p5','All tickets','pro','https://tickets.ftlutd.com/'],['p6','Group tickets','pro',W+'tickets/group/'],['p7','VIP tickets','pro',W+'tickets/vip-access/'],['p8','Women\'s team','pro',W+'womens/'],['p9','Men\'s team','pro',W+'mens/'],['p10','Match day guide','pro',W+'match-day-guide/'],['p11','Newsletter sign-up','pro',W+'newsletter/','soccer-pro-newsletter'],
+['c1','FTL UTD website: home','club',W],['c2','Youth programs','club',W+'youth/'],['c3','Sponsorships','club',W+'sponsorships/'],['c4','About the club','club',W+'about-us/'],['c5','Contact the club','club',W+'contact-us/']];
+/* Channels: [id, name, source, medium, page version, content]. Same source and medium as our pages and lead reports.
+   Two steps only: no extra questions. Ads have no content here, see MACRO. */
+const CH={Post:[['ig','Instagram','instagram','organic_social','os','post'],['fb','Facebook','facebook','organic_social','os','post'],['tt','TikTok','tiktok','organic_social','os','video'],['yt','YouTube','youtube','organic_social','os','video'],['li','LinkedIn','linkedin','organic_social','os','post']],
+'Bio, DM':[['bio','Instagram link in bio','instagram','organic_social','os','bio-link'],['word','Comment a word, get the link','instagram','organic_social','os','ig-dm']],
+Ad:[['meta','Facebook or Instagram','facebook','paid_social','ma'],['google','Google','google','cpc','gg'],['ttads','TikTok','tiktok','paid_social','tt']],
+Other:[['email','Email','email','email','em','email'],['sms','Text message','sms','sms','sms','text'],['qr','Flyer or QR code','flyer','offline','fl','flyer'],['partner','Partner','partner','referral','web','partner'],['site','FTL UTD website','website','referral','web','website-button']]};
+/* Instagram "comment a word" automations: [word, sport, campaign]. The link gets utm_content=ig-dm-<word>, like the GHL automations. */
+const WORDS=[['SPRING','flag','flag-spring-2027'],['WINTER','flag','flag-winter-camp-2026-12'],['WINTER','soccer','soccer-winter-camps-2026'],['WINTERCAMP','soccer','soccer-winter-camps-2026'],['THANKS','soccer','juniors-rec-winter-2027'],['CLINIC','hoops','basketball-free-clinic-2027-01'],['HOOPS','hoops','basketball-academy-free-session'],['WINTER','hoops','hoops-seasonal-league'],['BEACH','vb','volleyball-beach-interest'],['GRASS','vb','volleyball-grass-tournament'],['EVAL','vb','volleyball-private-evaluations']];
+// Filled in by the ad platform when someone clicks
+const MACRO={meta:'&utm_content={{ad.name}}&utm_term={{adset.name}}&utm_placement={{placement}}',ttads:'&utm_content=__CID_NAME__&utm_term=__AID_NAME__&utm_placement=__PLACEMENT__',google:'&utm_content={creative}&utm_term={keyword}&utm_placement={network}'};
+const CHNAME={ma:'meta',os:'organic',em:'email',fl:'flyer',web:'website',sms:'sms'};
+/* ===== END DATA ===== */
+const n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+const camps=CAMPAIGNS.filter(c=>!c[3]||c[3]>=today),live=new Set(camps.map(c=>c[0])),pages=PAGES.filter(p=>!p[4]||live.has(p[4])||p[6]).map(p=>{const c=camps.find(c=>c[0]===p[4]);return c?[p[0],c[1],p[2],p[3],p[4],p[5]]:[p[0],p[1],p[2],p[3],'general','']}).sort((a,b)=>(a[4]==='general')-(b[4]==='general'));
+const chans=Object.values(CH).flat(),HF=['url','source','medium','campaign','content'];
+let S={page:'',k:'',hand:null},link='',timer;
+const P=()=>pages.find(p=>p[0]===S.page),C=()=>chans.find(c=>c[0]===S.k);
+const opts=(l,ph)=>`<option value="">${ph}</option>`+Object.entries(SPORT).map(([k,t])=>{const m=l.filter(x=>x[2]===k);return m.length?`<optgroup label="${t}">${m.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join('')}</optgroup>`:''}).join('');
+function address(p,c){const b=p[3],h=p[5],v=c[4];if(!h)return b;
+ if(h==='?ch')return CHNAME[v]?b+'?ch='+CHNAME[v]:b;
+ const has=h.split(' '),pick=[v,'os','io','web'].find(x=>has.includes(x));return b+'-'+pick}
+// Comment a word: the campaign's first word in WORDS, or plain ig-dm when it has none (reports count anything starting with ig-dm)
+const word=p=>{const w=WORDS.find(w=>w[2]===p[4]);return w?'ig-dm-'+w[0].toLowerCase():'ig-dm'};
+const values=()=>{const p=P(),c=C();return{url:p?c?address(p,c):p[3]:'',source:c?c[2]:'',medium:c?c[3]:'',campaign:p?p[4]:'',content:c?p&&c[0]==='word'?word(p):c[5]||'':''}};
+const clean=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/[^\p{L}\p{N}._-]+/gu,'-').replace(/([-_])[-_]+/g,'$1').replace(/^[-_]+|[-_]+$/g,'');
+function build(v,extra){let u=v.url.trim();if(!/^https?:\/\//i.test(u))u='https://'+u;
+ try{if(/\s/.test(u)||!/[^.]\.[^.]/.test(new URL(u).hostname))return''}catch{return''}
+ const[,b,q,h]=u.match(/^([^?#]*)(?:\?([^#]*))?(#.*)?$/),keep=(q||'').split('&').filter(x=>x&&!/^utm_/i.test(x));
+ const t=['source','medium','campaign','content'].map(k=>[k,clean(v[k])]);if(t.slice(0,3).some(x=>!x[1]))return'';
+ return b+'?'+[...keep,...t.filter(x=>x[1]).map(([k,x])=>`utm_${k}=${encodeURIComponent(x)}`)].join('&')+(extra||'')+(h||'')}
+function draw(){
+ const p=P(),c=C(),hand=S.hand;
+ $('auto').hidden=!!hand;$('hand').hidden=!hand;$('edit').textContent=hand?'Go back to the lists':'Edit by hand';
+ $('page').value=S.page;
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===S.k));
+ link=hand?build(hand,c&&MACRO[c[0]]&&!hand.content.trim()?MACRO[c[0]]:''):p&&c?build(values(),MACRO[c[0]]):'';
+ const w=hand&&/\S@\S/.test(HF.map(k=>hand[k]).join(' '))?'Leave email addresses out. Anyone can read them in the link.':'';$('warn').textContent=w;$('warn').hidden=!w;
+ $('link').textContent=link||(hand?'Fill in the page address, source, medium and campaign.':!p?'Choose what you are promoting.':'Now tap where you will share it.');
+ $('link').className=link?'on':'';$('copy').disabled=!link;clearTimeout(timer);$('copy').textContent='Copy link'}
+$('page').innerHTML=opts(pages,'Select one');
+$('picks').innerHTML=Object.entries(CH).map(([t,l])=>`<div class="g" role="group" aria-label="${t}"><span>${t}</span><div>${l.map(a=>`<button type="button" data-k="${a[0]}">${a[1]}</button>`).join('')}</div></div>`).join('');
+$('page').onchange=e=>{S.page=e.target.value;draw()};
+$('picks').onclick=e=>{const b=e.target.closest('[data-k]');if(b&&b.dataset.k!==S.k){S.k=b.dataset.k;draw()}};
+const show=()=>{if(S.hand)HF.forEach(k=>$('h_'+k).value=S.hand[k])};
+$('edit').onclick=()=>{S.hand=S.hand?null:values();show();draw();if(S.hand)$('h_url').focus();else $('page').focus()};
+HF.forEach(k=>$('h_'+k).oninput=e=>{S.hand[k]=e.target.value;draw()});
+$('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(link)}catch{ok=false;getSelection().selectAllChildren($('link'))}
+ $('copy').textContent=ok?'Copied':'Link selected. Copy it now';clearTimeout(timer);timer=setTimeout(()=>$('copy').textContent='Copy link',2000)};
+const start=d=>{if(d&&'page'in d)S={...S,...d,hand:d.hand||null};if(!P())S.page='';show();draw()};
+window.claude?.hot?.snapshot(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+}</script></body></html>

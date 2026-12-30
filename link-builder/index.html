@@ -73,7 +73,7 @@ const CAMPAIGNS=[
 ['mens-open-tryouts-2027-01','Men\'s Open Tryouts, Jan 6–7','pro','2027-01-07'],
 ['soccer-pro-ticket-interest','2027 Ticket Interest','pro'],
 ['soccer-pro-newsletter','Newsletter Sign-up','pro']];
-/* The one dropdown: [id, name, sport, address, its campaign, has, 'stay']. With a campaign, the list shows the campaign's name;
+/* The one dropdown: [id, name, sport, address, its campaign, has, 'stay', own name]. With a campaign, the list shows the campaign's name (or 'own name', for a second page of one campaign);
    without one the link gets utm_campaign=general. 'stay' = when the campaign ends, keep the page as a general one.
    has = the channel versions that exist:
    'ma os ...' = GHL pages ending in -ma, -os ...; '?ch' = website page with ?ch=; nothing = one address for all. */
@@ -83,12 +83,13 @@ const PAGES=[
 ['f2','Winter Camp registration','flag',G+'ftlflag.com/flag-winter-camp-2026-12','flag-winter-camp-2026-12','ma os em fl web'],
 ['f3','Flag website: home','flag',F],['f4','Flag website: rec leagues','flag',F+'recreational-leagues/'],['f5','Flag website: competitive leagues','flag',F+'competitive-leagues/'],['f6','Flag website: camps','flag',F+'camps/'],['f7','Flag website: clinics','flag',F+'clinics/'],['f8','Flag website: tournaments','flag',F+'tournaments/'],['f9','Flag website: new to flag','flag',F+'new-to-flag/'],['f10','Flag website: calendar','flag',F+'calendar/'],['f11','Flag website: contact','flag',F+'contact/'],
 ['f13','Back to School Camp Jan 8','flag',F+'back-to-school-camp/','flag-back-to-school-camp-2027-01','?ch'],
-['f12','Free Clinic Jan 9 registration','flag',F+'free-clinic/','flag-free-clinic-2027-01','?ch'],
+['f12','Free Clinic Jan 9 registration','flag',F+'free-clinic-jan-9/','flag-free-clinic-2027-01','?ch'],
 ['s1','Soccer Rec Winter registration','soccer',G+'ftlutd.com/juniors-rec-winter-2027','juniors-rec-winter-2027','ma os fl web'],
 ['s2','Juniors Winter trial session','soccer',G+'ftlutd.com/juniors-winter-interest','juniors-winter-interest'],
 ['s3','Free Player ID Clinics','soccer',G+'ftlutd.com/soccer-youth-id-clinics-2026-12','soccer-youth-id-clinics-2026-12','ma os em fl web sms'],
 ['s4','Girls Soccer Media Day','soccer',A+'media-day/','soccer-youth-media-day-2027-02','?ch'],
 ['s5','Colosseum 5v5 Series','soccer',A+'colosseum-5v5/','soccer-youth-colosseum-5v5-2027','?ch'],
+['s13','Colosseum 5v5 Series, version 2','soccer',A+'colosseum-5v5-v2/','soccer-youth-colosseum-5v5-2027','?ch','','Colosseum 5v5 Series 2027 (version 2, blue design)'],
 ['s6','Seasonal camps','soccer',W+'youth/seasonal-camps/','soccer-winter-camps-2026','','stay'],['s7','Juniors Rec Academy','soccer',W+'juniors-rec-academy/'],['s8','Youth Academy','soccer',W+'youth-academy/'],['s9','Youth tryouts','soccer',W+'youth/tryouts-2/'],['s10','Youth futsal','soccer',W+'youth/futsal/'],['s11','FTL Cup','soccer',W+'youth/ftl-cup/'],['s12','Academy School','soccer',W+'youth-academy-school-info/'],
 ['v1','Volleyball website: home','vb',V],['v2','Beach volleyball','vb',V+'beach-volleyball/','volleyball-beach-interest'],['v3','Volleyball tryouts','vb',V+'tryout/'],['v4','Volleyball training','vb',V+'training/'],['v5','Volleyball winter camp','vb',V+'winter-camp/'],['v6','Volleyball open gym','vb',V+'open-gym/'],['v7','Volleyball after-school program','vb',V+'after-school-program/'],['v8','Volleyball: join us','vb',V+'join-us/'],['v9','Volleyball website: contact','vb',V+'contact/'],
 ['h1','Free Clinic Jan 10 registration','hoops',G+'ftlhoops.com/basketball-free-clinic-2027-01','basketball-free-clinic-2027-01','ma os web'],
@@ -108,7 +109,7 @@ const MACRO={meta:'&utm_content={{ad.name}}&utm_term={{adset.name}}&utm_placemen
 const CHNAME={ma:'meta',os:'organic',em:'email',fl:'flyer',web:'website',sms:'sms'};
 /* ===== END DATA ===== */
 const n=new Date(),today=[n.getFullYear(),n.getMonth()+1,n.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
-const camps=CAMPAIGNS.filter(c=>!c[3]||c[3]>=today),live=new Set(camps.map(c=>c[0])),pages=PAGES.filter(p=>!p[4]||live.has(p[4])||p[6]).map(p=>{const c=camps.find(c=>c[0]===p[4]);return c?[p[0],c[1],p[2],p[3],p[4],p[5]]:[p[0],p[1],p[2],p[3],'general','']}).sort((a,b)=>(a[4]==='general')-(b[4]==='general'));
+const camps=CAMPAIGNS.filter(c=>!c[3]||c[3]>=today),live=new Set(camps.map(c=>c[0])),pages=PAGES.filter(p=>!p[4]||live.has(p[4])||p[6]).map(p=>{const c=camps.find(c=>c[0]===p[4]);return c?[p[0],p[7]||c[1],p[2],p[3],p[4],p[5]]:[p[0],p[1],p[2],p[3],'general','']}).sort((a,b)=>(a[4]==='general')-(b[4]==='general'));
 const chans=Object.values(CH).flat(),HF=['url','source','medium','campaign','content'];
 let S={page:'',k:'',hand:null},link='',timer;
 const P=()=>pages.find(p=>p[0]===S.page),C=()=>chans.find(c=>c[0]===S.k);

@@ -231,10 +231,14 @@ const C=[
  ['Emails (HubSpot)',[em(229276683165,'C1 Confirmation (Zorts steps)'),em(229404408720,'H1 Warm-up: enter a team by Dec 10 (Dec 7/9)'),em(230688812874,'Coaches invite (plain text, sent Dec 16)')]],
  ['Code',[code('flag-holiday-cup-2026-12')]]
  ]},
-{sp:'flag',name:'Back to School Camp Jan 8',type:'Camp',st:'setup',when:'Fri Jan 8, 2027 · hours and field to confirm',
- note:'Page is live. Buttons open our contact form until the details and PlayMetrics dates are right, then they switch to PlayMetrics.',issues:['Needs hours, field, ages and prices (Alain).','PlayMetrics options still say Dec 28 and Jan 4; both must be Jan 8 (Ryan).'],
+{sp:'flag',name:'Back to School Camp Jan 8',type:'Camp',st:'live',when:'Fri Jan 8, 2027 · 9 AM–5 PM or 9 AM–1 PM',
+ note:'$79 full day, $59 half day. Register for Camp opens the form, then the camp thank-you page. We send families the PlayMetrics link by hand until its dates are fixed.',issues:['PlayMetrics options still say Dec 28 and Jan 4; both must be Jan 8, $79 and $59 (Ryan).'],
  g:[
- ['Pages (ftlflag.com)',[pg(FLAGSITE,'back-to-school-camp/?ch=organic','Instagram organic + DM','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=meta','Meta Ads','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=email','Email','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=flyer','Flyer QR','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=website','Website','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=sms','SMS','ok')]],
+ ['Pages (ftlflag.com)',[pg(FLAGSITE,'back-to-school-camp/?ch=organic','Instagram organic + DM','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=meta','Meta Ads','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=email','Email','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=flyer','Flyer QR','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=website','Website','ok'),pg(FLAGSITE,'back-to-school-camp/?ch=sms','SMS','ok'),pg(FLAGSITE,'back-to-school-camp/thank-you/','Thank-you page','ok')]],
+ ['HubSpot form',fm('246d07c2-6887-4b5e-bc98-94968dca5810','Flag - Camp - Back to School Camp - Jan 2027 - Interest Form')],
+ ['HubSpot workflow',[wf(1965563508,'Flag - Camp - Back to School Camp - Jan 2027 - Lead Flow',1)]],
+ ['GHL workflows',[gwf('1b72c58e-6f09-4f8e-aaad-62bde2923ed4','Flag - Camp - Back to School Camp - Jan 2027 - Interest Form','published')]],
+ ['Google Sheets leads tab',sh(FLAGSH,1562058369,'Camp - Back to School Camp - Jan 2027','Lead Flag Football')],
  ['PlayMetrics links',[lnk('Camp signup (do not share until the dates are fixed)','https://app.playmetrics.com/signup?clubToken=TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDEyMzk2MDZ8TnBwZzdvMENSQmhoNVJpNW53bWZGM1hMdTNYOVFzYTU5dkNUazRRcW5Fdz0=&program_id=136676','prog 136676')]],
  ]},
 {sp:'flag',name:'Free Clinic Jan 21',type:'Clinic',st:'setup',when:'Thu Jan 21, 2027 · time and field to confirm',

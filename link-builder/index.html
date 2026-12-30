@@ -46,7 +46,7 @@ button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:
 <div class="out"><div class="in"><p id="warn" role="status" hidden></p><p id="link" aria-live="polite"></p><button id="copy">Copy link</button></div></div>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-/* ===== DATA: edit here to add a page or campaign. Every page was opened and checked on Dec 29, 2026 (f12 on Dec 30). =====
+/* ===== DATA: edit here to add a page or campaign. Every page was opened and checked on Dec 29, 2026 (f12, f14 on Dec 30). =====
    Campaigns: [value in the link, name in the list, sport, last day (hides itself the day after)] */
 const SPORT={flag:'Flag football',soccer:'Youth soccer',vb:'Volleyball',hoops:'Basketball',pro:'Pro soccer and tickets',club:'Club'};
 const CAMPAIGNS=[
@@ -54,6 +54,7 @@ const CAMPAIGNS=[
 ['flag-winter-camp-2026-12','Flag Winter Camp, Dec 28–30','flag','2026-12-30'],
 ['flag-back-to-school-camp-2027-01','Flag Back to School Camp, Jan 8','flag','2027-01-08'],
 ['flag-free-clinic-2027-01','Flag Free Clinic, Jan 9','flag','2027-01-09'],
+['flag-world-flag-clinic-2027-01','World Flag Series Clinic, Jan 21','flag','2027-01-21'],
 ['juniors-rec-winter-2027','Soccer Rec Winter 2026–27','soccer','2027-03-05'],
 ['juniors-winter-interest','Juniors Winter Trial Session','soccer','2027-03-05'],
 ['soccer-youth-id-clinics-2026-12','Free Player ID Clinics, Dec 30 – Jan 13','soccer','2027-01-13'],
@@ -84,6 +85,7 @@ const PAGES=[
 ['f3','Flag website: home','flag',F],['f4','Flag website: rec leagues','flag',F+'recreational-leagues/'],['f5','Flag website: competitive leagues','flag',F+'competitive-leagues/'],['f6','Flag website: camps','flag',F+'camps/'],['f7','Flag website: clinics','flag',F+'clinics/'],['f8','Flag website: tournaments','flag',F+'tournaments/'],['f9','Flag website: new to flag','flag',F+'new-to-flag/'],['f10','Flag website: calendar','flag',F+'calendar/'],['f11','Flag website: contact','flag',F+'contact/'],
 ['f13','Back to School Camp Jan 8','flag',F+'back-to-school-camp/','flag-back-to-school-camp-2027-01','?ch'],
 ['f12','Free Clinic Jan 9 registration','flag',F+'free-clinic-jan-9/','flag-free-clinic-2027-01','?ch'],
+['f14','World Flag Series Clinic Jan 21','flag',F+'world-flag-clinic/','flag-world-flag-clinic-2027-01','?ch'],
 ['s1','Soccer Rec Winter registration','soccer',G+'ftlutd.com/juniors-rec-winter-2027','juniors-rec-winter-2027','ma os fl web'],
 ['s2','Juniors Winter trial session','soccer',G+'ftlutd.com/juniors-winter-interest','juniors-winter-interest'],
 ['s3','Free Player ID Clinics','soccer',G+'ftlutd.com/soccer-youth-id-clinics-2026-12','soccer-youth-id-clinics-2026-12','ma os em fl web sms'],

@@ -241,13 +241,13 @@ const C=[
  g:[
  ['PlayMetrics links',[lnk('Clinic signup','https://app.playmetrics.com/signup?clubToken=TG9naW4tQ2x1Yi52MS0xMDgzLTE4MDEyMzk2MDZ8TnBwZzdvMENSQmhoNVJpNW53bWZGM1hMdTNYOVFzYTU5dkNUazRRcW5Fdz0=&program_id=137260','prog 137260')]],
  ]},
-{sp:'flag',name:'Website contact form',type:'Program',st:'setup',when:'Always on · ftlflag.com/contact/',
- note:'Our own form: website → GHL → HubSpot. Built and tested; the old HubSpot form still shows until it is switched on.',issues:['Piotr: approve the confirmation email and the HubSpot workflow, then Claude switches the form on.'],
+{sp:'flag',name:'Website contact form',type:'Program',st:'live',when:'Always on · ftlflag.com/contact/',
+ note:'Our own form: website → GHL → HubSpot. Live since Dec 30, 2026. Every message alerts Alain, creates a lead and sends a confirmation email.',
  g:[
  ['Pages (ftlflag.com)',[pg(FLAGSITE,'contact/','Contact','ok'),pg(FLAGSITE,'competitive-leagues/','Competitive Leagues','ok')]],
  ['HubSpot form',fm('3fd5af02-d09b-4cc0-9fa9-1ce703d3edd5','Flag - Website - Contact Form')],
- ['Workflows',[gwf('c709b9dc-2957-4600-9864-57d20d68e531','Flag - Website - Contact Form'),wf(1922900136,'Flag - Website Form Submissions (old form)',1)]],
- ['Emails (HubSpot)',[em(231746364442,'C1 Confirmation (draft)')]],
+ ['Workflows',[gwf('c709b9dc-2957-4600-9864-57d20d68e531','Flag - Website - Contact Form'),wf(1965548904,'Lead Flow: alert to Alain, lead, confirmation email',1),wf(1922900136,'Flag - Website Form Submissions (old form)',1)]],
+ ['Emails (HubSpot)',[em(231746364442,'C1 Confirmation')]],
  ]},
 {sp:'flag',name:'Free Clinic Jan 9',type:'Clinic',st:'setup',when:'Sat Jan 9, 2027 · 6:00–7:45 PM · Goodwin Field, NSU Davie',
  note:'Page is live on ftlflag.com (one page, a tagged link per channel). The button goes straight to PlayMetrics until the GHL workflow is published; then the sign-up form is switched on.',issues:['PlayMetrics still needs the time, 6:00–7:45 PM (Piotr).','GHL workflow is a draft: Piotr opens the trigger, Fetch sample request, Save; then publish and turn the form on.','PlayMetrics: one link for every channel until each has its own. Program name has no [FLF-S] code and no HubSpot list yet.'],

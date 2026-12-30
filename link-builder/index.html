@@ -46,7 +46,7 @@ button[aria-pressed=true]{background:var(--pick);border-color:var(--pick);color:
 <div class="out"><div class="in"><p id="warn" role="status" hidden></p><p id="link" aria-live="polite"></p><button id="copy">Copy link</button></div></div>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-/* ===== DATA: edit here to add a page or campaign. Every page was opened and checked on Dec 29, 2026. =====
+/* ===== DATA: edit here to add a page or campaign. Every page was opened and checked on Dec 29, 2026 (f12 on Dec 30). =====
    Campaigns: [value in the link, name in the list, sport, last day (hides itself the day after)] */
 const SPORT={flag:'Flag football',soccer:'Youth soccer',vb:'Volleyball',hoops:'Basketball',pro:'Pro soccer and tickets',club:'Club'};
 const CAMPAIGNS=[
@@ -81,6 +81,7 @@ const PAGES=[
 ['f1','Spring Season 2027 registration','flag',G+'ftlflag.com/flag-registration-spring-2027','flag-spring-2027','ma io em fl web'],
 ['f2','Winter Camp registration','flag',G+'ftlflag.com/flag-winter-camp-2026-12','flag-winter-camp-2026-12','ma os em fl web'],
 ['f3','Flag website: home','flag',F],['f4','Flag website: rec leagues','flag',F+'recreational-leagues/'],['f5','Flag website: competitive leagues','flag',F+'competitive-leagues/'],['f6','Flag website: camps','flag',F+'camps/'],['f7','Flag website: clinics','flag',F+'clinics/'],['f8','Flag website: tournaments','flag',F+'tournaments/'],['f9','Flag website: new to flag','flag',F+'new-to-flag/'],['f10','Flag website: calendar','flag',F+'calendar/'],['f11','Flag website: contact','flag',F+'contact/'],
+['f12','Free Clinic Jan 9 registration','flag',F+'free-clinic/','flag-free-clinic-2027-01','?ch'],
 ['s1','Soccer Rec Winter registration','soccer',G+'ftlutd.com/juniors-rec-winter-2027','juniors-rec-winter-2027','ma os fl web'],
 ['s2','Juniors Winter trial session','soccer',G+'ftlutd.com/juniors-winter-interest','juniors-winter-interest'],
 ['s3','Free Player ID Clinics','soccer',G+'ftlutd.com/soccer-youth-id-clinics-2026-12','soccer-youth-id-clinics-2026-12','ma os em fl web sms'],
